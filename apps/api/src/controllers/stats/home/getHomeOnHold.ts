@@ -2,7 +2,7 @@ import { GenericErrorMessage } from "@/constants";
 import { db } from "@/db";
 import { collection, dlc, playthrough, playthroughSession } from "@/db/schema";
 import { toISO } from "@/lib/utils";
-import { and, eq, notExists, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, notExists, or, sql } from "drizzle-orm";
 import type { Request, Response } from "express";
 
 import {
@@ -13,9 +13,8 @@ import {
 
 const LIMIT = 5;
 
-// On Hold = playthroughs with status On Hold, plus games/DLC whose own status
-// is On Hold and that have no On Hold playthrough (so nothing shows twice).
-// Sorted by longest untouched first.
+const HIDING_PLAYTHROUGH_STATUSES = ["On Hold", "Archived"] as const;
+
 export const getHomeOnHold = async (req: Request, res: Response) => {
   try {
     const userId = req.user!.id;
@@ -46,6 +45,12 @@ export const getHomeOnHold = async (req: Request, res: Response) => {
           and(
             eq(playthrough.userId, userId),
             eq(playthrough.status, "On Hold"),
+            or(isNull(collection.id), eq(collection.archived, false)),
+            or(isNull(dlc.id), eq(dlc.archived, false)),
+            or(
+              isNull(parentCollection.id),
+              eq(parentCollection.archived, false),
+            ),
           ),
         ),
 
@@ -70,7 +75,7 @@ export const getHomeOnHold = async (req: Request, res: Response) => {
                 .where(
                   and(
                     eq(playthrough.collectionId, collection.id),
-                    eq(playthrough.status, "On Hold"),
+                    inArray(playthrough.status, HIDING_PLAYTHROUGH_STATUSES),
                   ),
                 ),
             ),
@@ -102,7 +107,7 @@ export const getHomeOnHold = async (req: Request, res: Response) => {
                 .where(
                   and(
                     eq(playthrough.dlcId, dlc.id),
-                    eq(playthrough.status, "On Hold"),
+                    inArray(playthrough.status, HIDING_PLAYTHROUGH_STATUSES),
                   ),
                 ),
             ),

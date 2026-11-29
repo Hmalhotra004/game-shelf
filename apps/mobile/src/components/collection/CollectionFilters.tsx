@@ -110,7 +110,7 @@ const CollectionFilters = () => {
 
       <MultiSelectBottomSheet
         title="Status"
-        options={getGameStatusOptions({ completions: 0, isDLC: true })}
+        options={getGameStatusOptions({ completions: 0, isDLC: false })}
         value={status}
         onChange={(v) => setStatus(v as CollectionStatusType[])}
         sheetRef={statusSheetRef}

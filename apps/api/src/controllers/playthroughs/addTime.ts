@@ -1,8 +1,8 @@
 import { GenericErrorMessage } from "@/constants";
 import { db } from "@/db";
-import { playthrough, playthroughSession } from "@/db/schema";
+import { collection, dlc, playthrough, playthroughSession } from "@/db/schema";
 import { CreatePlaythroughSessionSchemaType } from "@repo/schemas/schemas/playthrough";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import type { Request, Response } from "express";
 import lodash from "lodash";
 
@@ -33,7 +33,7 @@ export const addTime = async (req: Request, res: Response) => {
         userId,
       });
 
-      await tx
+      const [row] = await tx
         .update(playthrough)
         .set({
           finishedAt: playDate,
@@ -45,7 +45,37 @@ export const addTime = async (req: Request, res: Response) => {
             eq(playthrough.id, playthroughId),
             eq(playthrough.userId, userId),
           ),
-        );
+        )
+        .returning({
+          gameType: playthrough.gameType,
+          collectionId: playthrough.collectionId,
+          dlcId: playthrough.dlcId,
+        });
+
+      // playing again -> game/DLC goes back to Playing if it isn't already
+      if (row?.gameType === "DLC" && row.dlcId) {
+        await tx
+          .update(dlc)
+          .set({ status: "Playing" })
+          .where(
+            and(
+              eq(dlc.id, row.dlcId),
+              eq(dlc.userId, userId),
+              ne(dlc.status, "Playing"),
+            ),
+          );
+      } else if (row?.collectionId) {
+        await tx
+          .update(collection)
+          .set({ status: "Playing" })
+          .where(
+            and(
+              eq(collection.id, row.collectionId),
+              eq(collection.userId, userId),
+              ne(collection.status, "Playing"),
+            ),
+          );
+      }
     });
 
     return res.sendStatus(204);
