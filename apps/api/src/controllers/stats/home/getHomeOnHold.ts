@@ -2,7 +2,7 @@ import { GenericErrorMessage } from "@/constants";
 import { db } from "@/db";
 import { collection, dlc, playthrough, playthroughSession } from "@/db/schema";
 import { toISO } from "@/lib/utils";
-import { and, eq, isNull, notExists, or, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, notExists, or, sql } from "drizzle-orm";
 import type { Request, Response } from "express";
 
 import {
@@ -12,6 +12,8 @@ import {
 } from "@/lib/statsHelpers";
 
 const LIMIT = 5;
+
+const HIDING_PLAYTHROUGH_STATUSES = ["On Hold", "Archived"] as const;
 
 export const getHomeOnHold = async (req: Request, res: Response) => {
   try {
@@ -73,7 +75,7 @@ export const getHomeOnHold = async (req: Request, res: Response) => {
                 .where(
                   and(
                     eq(playthrough.collectionId, collection.id),
-                    eq(playthrough.status, "On Hold"),
+                    inArray(playthrough.status, HIDING_PLAYTHROUGH_STATUSES),
                   ),
                 ),
             ),
@@ -105,7 +107,7 @@ export const getHomeOnHold = async (req: Request, res: Response) => {
                 .where(
                   and(
                     eq(playthrough.dlcId, dlc.id),
-                    eq(playthrough.status, "On Hold"),
+                    inArray(playthrough.status, HIDING_PLAYTHROUGH_STATUSES),
                   ),
                 ),
             ),
