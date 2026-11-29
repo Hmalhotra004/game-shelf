@@ -1,7 +1,8 @@
 import { GenericErrorMessage } from "@/constants";
 import { db } from "@/db";
 import { casualNotInArchivedCollection } from "@/lib/queryHelpers";
-import { and, eq, isNull, or, sql } from "drizzle-orm";
+import { CompletionStatusType } from "@repo/schemas/types/index";
+import { and, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { Request, Response } from "express";
 
@@ -19,6 +20,13 @@ import {
   needsSteamPlaytime,
 } from "@/lib/steam/onlinePlaytime";
 
+const COMPLETED_STATUSES: CompletionStatusType[] = [
+  "Story Completed",
+  "Platinum",
+  "Platinum+",
+  "100% Completed",
+];
+
 export const getOverview = async (req: Request, res: Response) => {
   try {
     const userId = req.user!.id;
@@ -30,6 +38,10 @@ export const getOverview = async (req: Request, res: Response) => {
       .select({
         totalGames: sql<number>`count(*)`,
         spentOnGames: sql<number>`coalesce(sum(${collection.amount}), 0)`,
+        completedGames: sql<number>`count(*) filter (where ${inArray(
+          collection.status,
+          COMPLETED_STATUSES,
+        )})`,
       })
       .from(collection)
       .where(
@@ -79,9 +91,9 @@ export const getOverview = async (req: Request, res: Response) => {
         and(eq(casualSession.userId, userId), casualNotInArchivedCollection()),
       );
 
+    // playtime only: completion rows still feed the hours total
     const [completedAgg] = await db
       .select({
-        count: sql<number>`count(*)`,
         seconds: sql<number>`coalesce(sum(${completion.totalPlaytime}), 0)`,
       })
       .from(completion)
@@ -148,7 +160,7 @@ export const getOverview = async (req: Request, res: Response) => {
       ),
       totalSpent: Number(gamesAgg.spentOnGames) + Number(dlcAgg.spentOnDLCs),
       activePlaythroughs: Number(activePlaythroughs.count),
-      completedGames: Number(completedAgg.count),
+      completedGames: Number(gamesAgg.completedGames),
     });
   } catch (err) {
     req.log.error({ err }, "GET_HOME_OVERVIEW_STATS_ERROR");
