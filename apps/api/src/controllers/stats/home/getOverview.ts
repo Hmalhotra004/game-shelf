@@ -2,7 +2,7 @@ import { GenericErrorMessage } from "@/constants";
 import { db } from "@/db";
 import { casualNotInArchivedCollection } from "@/lib/queryHelpers";
 import { CompletionStatusType } from "@repo/schemas/types/index";
-import { and, eq, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { Request, Response } from "express";
 
@@ -66,7 +66,6 @@ export const getOverview = async (req: Request, res: Response) => {
     const [activePlaythroughs] = await db
       .select({
         count: sql<number>`count(*)`,
-        seconds: sql<number>`coalesce(sum(${playthrough.totalSeconds}),0)`,
       })
       .from(playthrough)
       .leftJoin(collection, eq(collection.id, playthrough.collectionId))
@@ -76,6 +75,24 @@ export const getOverview = async (req: Request, res: Response) => {
         and(
           eq(playthrough.userId, userId),
           eq(playthrough.status, "Active"),
+          or(isNull(collection.id), eq(collection.archived, false)),
+          or(isNull(dlc.id), eq(dlc.archived, false)),
+          or(isNull(parent.id), eq(parent.archived, false)),
+        ),
+      );
+
+    const [playthroughAgg] = await db
+      .select({
+        seconds: sql<number>`coalesce(sum(${playthrough.totalSeconds}),0)`,
+      })
+      .from(playthrough)
+      .leftJoin(collection, eq(collection.id, playthrough.collectionId))
+      .leftJoin(dlc, eq(dlc.id, playthrough.dlcId))
+      .leftJoin(parent, eq(parent.id, dlc.collectionId))
+      .where(
+        and(
+          eq(playthrough.userId, userId),
+          ne(playthrough.status, "Completed"),
           or(isNull(collection.id), eq(collection.archived, false)),
           or(isNull(dlc.id), eq(dlc.archived, false)),
           or(isNull(parent.id), eq(parent.archived, false)),
@@ -147,7 +164,7 @@ export const getOverview = async (req: Request, res: Response) => {
       onlineSeconds += getOnlineSteamPlaySecs(g, playtimeByAppId);
     }
 
-    const activeSeconds = Number(activePlaythroughs.seconds ?? 0);
+    const activeSeconds = Number(playthroughAgg.seconds ?? 0);
     const completedSeconds = Number(completedAgg.seconds ?? 0);
     const casualSeconds = Number(casualAgg.seconds ?? 0);
 
