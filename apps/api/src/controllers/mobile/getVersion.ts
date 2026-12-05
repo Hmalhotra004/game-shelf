@@ -3,8 +3,8 @@ import { Request, Response } from "express";
 
 export const getAppVersion = async (req: Request, res: Response) => {
   try {
-    const LATEST_VERSION = process.env.LATEST_VERSION;
-    const MIN_VERSION = process.env.MIN_VERSION;
+    const LATEST_VERSION = process.env.LATEST_VERSION!;
+    const MIN_VERSION = process.env.MIN_VERSION!;
 
     return res.status(200).json({
       LATEST_VERSION,
