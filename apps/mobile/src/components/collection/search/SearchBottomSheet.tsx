@@ -86,17 +86,17 @@ const SearchBottomSheet = ({ sheetRef }: Props) => {
     (game: Game) => {
       if (game.isBundle) {
         router.push({
-          pathname: "/(collection)/add/addBundle",
+          pathname: "/(main)/(collection)/add/addBundle",
           params: { igdbId: game.id },
         });
       } else if (game.isDLC) {
         router.push({
-          pathname: "/(collection)/add/addDLC",
+          pathname: "/(main)/(collection)/add/addDLC",
           params: { igdbId: game.id },
         });
       } else {
         router.push({
-          pathname: "/(collection)/add",
+          pathname: "/(main)/(collection)/add",
           params: { igdbId: game.id },
         });
       }

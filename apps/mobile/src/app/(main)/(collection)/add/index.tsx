@@ -103,7 +103,7 @@ const AddCollection = () => {
   useEffect(() => {
     if (game?.isDlc) {
       router.replace({
-        pathname: "/(collection)/add/addDLC",
+        pathname: "/(main)/(collection)/add/addDLC",
         params: { igdbId },
       });
     }

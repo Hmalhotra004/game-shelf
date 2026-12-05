@@ -108,7 +108,7 @@ const CollectionCardContextMenu = ({ children, game }: Props) => {
             <ContextMenuItem
               onPress={() =>
                 router.push({
-                  pathname: "/(collection)/[collectionId]/trophies",
+                  pathname: "/(main)/(collection)/[collectionId]/trophies",
                   params: {
                     collectionId: game.id,
                     platform: game.platform,
@@ -123,7 +123,8 @@ const CollectionCardContextMenu = ({ children, game }: Props) => {
             <ContextMenuItem
               onPress={() =>
                 router.push({
-                  pathname: "/(collection)/[collectionId]/casual-sessions",
+                  pathname:
+                    "/(main)/(collection)/[collectionId]/casual-sessions",
                   params: { collectionId: game.id },
                 })
               }
@@ -136,7 +137,7 @@ const CollectionCardContextMenu = ({ children, game }: Props) => {
             <ContextMenuItem
               onPress={() =>
                 router.push({
-                  pathname: "/(collection)/[collectionId]/edit",
+                  pathname: "/(main)/(collection)/[collectionId]/edit",
                   params: { collectionId: game.id },
                 })
               }

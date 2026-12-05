@@ -64,7 +64,7 @@ const AddCompletion = () => {
       (err) => handleError(err),
       () => {
         showToast("success", "Completion Added");
-        router.dismissTo({ pathname: "/(tabs)/completion" });
+        router.dismissTo({ pathname: "/(main)/(completion)/addCompletion" });
       },
     ),
   );

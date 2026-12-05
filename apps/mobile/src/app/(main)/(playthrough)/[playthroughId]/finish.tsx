@@ -134,7 +134,7 @@ const FinishPlaythrough = () => {
       "success",
       deleteAfter ? "Playthrough finished and deleted" : "Playthrough finished",
     );
-    router.dismissTo({ pathname: "/(tabs)/completion" });
+    router.dismissTo({ pathname: "/(main)/(tabs)/completion" });
   }
 
   if (isLoading) {

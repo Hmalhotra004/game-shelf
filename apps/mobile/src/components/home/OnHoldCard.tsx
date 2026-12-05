@@ -67,7 +67,7 @@ const OnHoldCard = () => {
   const open = (item: HomeOnHoldItem) => {
     // there is no single-playthrough screen, so playthroughs open their list
     if (item.source === "Playthrough") {
-      router.navigate({ pathname: "/(tabs)/playthrough" });
+      router.navigate({ pathname: "/(main)/(tabs)/playthrough" });
       return;
     }
 
