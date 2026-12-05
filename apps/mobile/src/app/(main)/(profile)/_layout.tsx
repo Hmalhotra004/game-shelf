@@ -6,14 +6,12 @@ export default function ProfileLayout() {
 
   if (isPending) return null;
 
-  if (!session) return <Redirect href={{ pathname: "/(auth)" }} />;
+  if (!session) return <Redirect href={{ pathname: "/(auth)/login" }} />;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen
-        name="profile"
-        options={{ animation: "slide_from_right" }}
-      />
+    <Stack screenOptions={{ headerShown: false, animation: "default" }}>
+      <Stack.Screen name="profile" />
+      <Stack.Screen name="about" />
     </Stack>
   );
 }

@@ -16,7 +16,7 @@ export default function TabsLayout() {
 
   if (isPending) return null;
 
-  if (!session) return <Redirect href={{ pathname: "/(auth)" }} />;
+  if (!session) return <Redirect href={{ pathname: "/(auth)/login" }} />;
 
   if (!session.user.emailVerified)
     return <Redirect href={{ pathname: "/(auth)/email-verification" }} />;

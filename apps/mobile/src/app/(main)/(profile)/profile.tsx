@@ -39,13 +39,13 @@ const MENU: MenuItem[] = [
   {
     label: "Manage WishList",
     icon: HeartIcon,
-    href: "/(profile)/wishlist",
+    href: "/wishlist",
     disabled: true,
   },
   {
     label: "Manage Accounts",
     icon: Link2Icon,
-    href: "/(profile)/accounts",
+    href: "/accounts",
     disabled: true,
   },
   // {
@@ -57,13 +57,13 @@ const MENU: MenuItem[] = [
   {
     label: "Settings",
     icon: SettingsIcon,
-    href: "/(profile)/settings",
+    href: "/settings",
     disabled: true,
   },
   {
     label: "About",
     icon: InfoIcon,
-    href: "/(profile)/about",
+    href: "/about",
     disabled: true,
   },
 ];
