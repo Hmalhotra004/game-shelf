@@ -16,8 +16,8 @@ import { Linking, Platform, View } from "react-native";
 import Toast from "react-native-toast-message";
 
 import {
-  getLatestReleaseQueryOptions,
   getMobileVersionQueryOptions,
+  getReleaseByVersionQueryOptions,
 } from "@repo/utils/queries/app";
 
 import {
@@ -61,9 +61,14 @@ const AboutScreen = () => {
   const [checking, setChecking] = useState(false);
   const setDismissed = useUpdateStore((s) => s.setDismissed);
 
-  const { refetch: refetchMin } = useQuery(getMobileVersionQueryOptions(api));
+  const { data, refetch: refetchMin } = useQuery(
+    getMobileVersionQueryOptions(api),
+  );
   const { refetch: refetchRelease } = useQuery(
-    getLatestReleaseQueryOptions(Platform.OS === "android"),
+    getReleaseByVersionQueryOptions(
+      data?.LATEST_VERSION,
+      Platform.OS === "android",
+    ),
   );
 
   const version = getCurrentAppVersion() ?? "Unknown";

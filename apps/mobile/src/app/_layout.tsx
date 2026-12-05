@@ -2,18 +2,28 @@ import AppUpdateGate from "@/components/AppUpdateGate";
 import ThemeProvider from "@/providers/ThemeProvider";
 import { useThemeStore } from "@/store/useThemeStore";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
+import { DARK_BG, LIGHT_BG } from "@repo/utils/constants";
 import { PortalHost } from "@rn-primitives/portal";
+import { useTanStackQueryDevTools } from "@rozenite/tanstack-query-plugin";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Slot } from "expo-router";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useColorScheme } from "nativewind";
 import { useMemo } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
+import SplashOverlay from "@/components/SplashOverlay";
 import "../globals.css";
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 export default function RootLayout() {
+  const { colorScheme } = useColorScheme();
+  const bg = colorScheme === "dark" ? DARK_BG : LIGHT_BG;
+
   const themeHydrated = useThemeStore((state) => state.hasHydrated);
 
   const queryClient = useMemo(
@@ -43,6 +53,8 @@ export default function RootLayout() {
     [],
   );
 
+  useTanStackQueryDevTools(queryClient);
+
   if (!themeHydrated) return null;
 
   return (
@@ -52,9 +64,20 @@ export default function RootLayout() {
           <KeyboardProvider>
             <BottomSheetModalProvider>
               <SafeAreaProvider>
-                <Slot />
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    animation: "ios_from_right",
+                    contentStyle: { backgroundColor: bg },
+                  }}
+                >
+                  <Stack.Screen name="index" />
+                  <Stack.Screen name="(auth)" />
+                  <Stack.Screen name="(main)" />
+                </Stack>
 
                 <Toast />
+                <SplashOverlay />
                 <AppUpdateGate />
                 <PortalHost />
               </SafeAreaProvider>

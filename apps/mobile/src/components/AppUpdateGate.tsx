@@ -3,12 +3,8 @@ import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
-import {
-  downloadAndInstall,
-  getCurrentAppVersion,
-  isNewerVersion,
-} from "@/lib/updater";
 import { useThemeStore } from "@/store/useThemeStore";
+import { useUpdateStore } from "@/store/useUpdateStore";
 import { useQuery } from "@tanstack/react-query";
 import { DownloadIcon } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
@@ -16,10 +12,15 @@ import { AppState, Linking, Platform, ScrollView, View } from "react-native";
 import Markdown from "react-native-markdown-display";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useUpdateStore } from "@/store/useUpdateStore";
 import {
-  getLatestReleaseQueryOptions,
+  downloadAndInstall,
+  getCurrentAppVersion,
+  isNewerVersion,
+} from "@/lib/updater";
+
+import {
   getMobileVersionQueryOptions,
+  getReleaseByVersionQueryOptions,
 } from "@repo/utils/queries/app";
 
 const withMentions = (md: string) =>
@@ -77,15 +78,22 @@ export default function AppUpdateGate() {
     [colors],
   );
 
+  const currentVersion = useMemo(() => getCurrentAppVersion(), []);
+
   const { data, refetch: refetchMin } = useQuery(
     getMobileVersionQueryOptions(api),
   );
 
-  const { data: release, refetch: refetchRelease } = useQuery(
-    getLatestReleaseQueryOptions(Platform.OS === "android"),
-  );
+  const updateDue =
+    isNewerVersion(data?.MIN_VERSION, currentVersion) ||
+    isNewerVersion(data?.LATEST_VERSION, currentVersion);
 
-  const currentVersion = useMemo(() => getCurrentAppVersion(), []);
+  const { data: release, refetch: refetchRelease } = useQuery(
+    getReleaseByVersionQueryOptions(
+      data?.LATEST_VERSION,
+      Platform.OS === "android" && updateDue,
+    ),
+  );
 
   useEffect(() => {
     const sub = AppState.addEventListener("change", (s) => {
@@ -100,14 +108,18 @@ export default function AppUpdateGate() {
   // In-app install is Android only
   if (Platform.OS !== "android") return null;
 
+  const norm = (v?: string | null) => v?.replace(/^v/i, "");
+
   const forceUpdate = isNewerVersion(data?.MIN_VERSION, currentVersion);
   const hasOptionalUpdate =
-    !forceUpdate && isNewerVersion(release?.version, currentVersion);
-  const showOptional = hasOptionalUpdate && release?.version !== dismissed;
+    !forceUpdate && isNewerVersion(data?.LATEST_VERSION, currentVersion);
+  const showOptional = hasOptionalUpdate && data?.LATEST_VERSION !== dismissed;
 
   if (!forceUpdate && !showOptional) return null;
 
-  const targetVersion = release?.version ?? data?.MIN_VERSION;
+  const targetVersion = data?.LATEST_VERSION ?? data?.MIN_VERSION;
+
+  const notesMatch = norm(release?.version) === norm(targetVersion);
 
   const install = async () => {
     setError(null);
@@ -124,21 +136,22 @@ export default function AppUpdateGate() {
 
   const busy = progress !== null;
 
-  const notes = release?.notes ? (
-    <ScrollView className="flex-1">
-      <Markdown
-        style={markdownStyle}
-        onLinkPress={(url) => {
-          Linking.openURL(url).catch(() => {});
-          return false;
-        }}
-      >
-        {formatNotes(release.notes)}
-      </Markdown>
-    </ScrollView>
-  ) : (
-    <View className="flex-1" />
-  );
+  const notes =
+    release?.notes && notesMatch ? (
+      <ScrollView className="flex-1">
+        <Markdown
+          style={markdownStyle}
+          onLinkPress={(url) => {
+            Linking.openURL(url).catch(() => {});
+            return false;
+          }}
+        >
+          {formatNotes(release.notes)}
+        </Markdown>
+      </ScrollView>
+    ) : (
+      <View className="flex-1" />
+    );
 
   const actions = (
     <View className="gap-2">
@@ -165,7 +178,7 @@ export default function AppUpdateGate() {
             size="lg"
             variant="outline"
             disabled={busy}
-            onPress={() => setDismissed(release?.version ?? null)}
+            onPress={() => setDismissed(data?.LATEST_VERSION ?? null)}
           >
             <Text>Not Now</Text>
           </Button>
@@ -240,7 +253,7 @@ export default function AppUpdateGate() {
       <View className="flex-1 gap-4">
         <View className="flex-row items-center justify-between">
           <Text className="text-left font-semibold text-3xl">
-            Update {release?.version} available
+            Update {targetVersion} available
           </Text>
 
           {/* <Button

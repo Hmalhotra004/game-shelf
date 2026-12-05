@@ -103,7 +103,7 @@ const AddCollection = () => {
   useEffect(() => {
     if (game?.isDlc) {
       router.replace({
-        pathname: "/(collection)/add/addDLC",
+        pathname: "/(main)/(collection)/add/addDLC",
         params: { igdbId },
       });
     }
@@ -166,9 +166,11 @@ const AddCollection = () => {
       <View className="flex-1">
         <Header />
 
-        <View className="flex-1 items-center justify-center">
-          <Loader />
-        </View>
+        <ScreenWrapper paddingTop={16}>
+          <View className="flex-1 items-center justify-center">
+            <Loader />
+          </View>
+        </ScreenWrapper>
       </View>
     );
   }

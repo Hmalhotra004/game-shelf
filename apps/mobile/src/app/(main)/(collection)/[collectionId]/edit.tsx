@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
@@ -9,7 +10,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { PlatformType } from "@repo/schemas/types/index";
 import { updateCollectionMutationOptions } from "@repo/utils/mutations/collection";
 import { collectionGetByIdForEditQueryOptions } from "@repo/utils/queries/collection";
-import { listGetManyQueryOptions } from "@repo/utils/queries/list";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect } from "react";
@@ -31,7 +31,6 @@ import {
   PS_VERSION_OPTIONS,
 } from "@repo/utils/lib/gameOptions";
 
-import Loader from "@/components/Loader";
 import {
   updateCollectionSchema,
   UpdateCollectionSchemaType,
@@ -47,14 +46,14 @@ export default function EditCollection() {
     collectionGetByIdForEditQueryOptions(api, collectionId),
   );
 
-  const { data: lists, isLoading: isLoadingLists } = useQuery(
-    listGetManyQueryOptions(api),
-  );
+  // const { data: lists, isLoading: isLoadingLists } = useQuery(
+  //   listGetManyQueryOptions(api),
+  // );
 
-  const listOptions = (lists ?? []).map((l) => ({
-    label: l.name,
-    value: l.id,
-  }));
+  // const listOptions = (lists ?? []).map((l) => ({
+  //   label: l.name,
+  //   value: l.id,
+  // }));
 
   const updateGame = useMutation(
     updateCollectionMutationOptions(
@@ -289,14 +288,14 @@ export default function EditCollection() {
               </View>
             </View>
 
-            <FormMultiSelectSheet
+            {/* <FormMultiSelectSheet
               name="lists"
               control={form.control}
               label="Custom Lists"
               placeholder="Select custom lists"
               options={listOptions}
               disabled={isPending || isLoadingLists}
-            />
+            /> */}
           </View>
 
           {/* Actions */}
@@ -304,7 +303,8 @@ export default function EditCollection() {
             <Button
               className="flex-1"
               onPress={() => form.handleSubmit(onSubmit)()}
-              disabled={isPending || isLoadingLists}
+              // disabled={isPending || isLoadingLists}
+              disabled={isPending}
             >
               <Text>{isPending ? "Saving..." : "Save Changes"}</Text>
             </Button>

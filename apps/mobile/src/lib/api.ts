@@ -35,7 +35,7 @@ api.interceptors.response.use(
         // session is already invalid server-side; ignore
       } finally {
         signingOut = false;
-        router.replace({ pathname: "/(auth)" });
+        router.replace({ pathname: "/(auth)/login" });
       }
     }
     return Promise.reject(error);

@@ -49,7 +49,7 @@ const PickNextCard = () => {
         queryClient.invalidateQueries({
           queryKey: StatsQueryKeys.homePickNextAll(),
         });
-        router.navigate({ pathname: "/(tabs)/playthrough" });
+        router.navigate({ pathname: "/(main)/(tabs)/playthrough" });
       },
     ),
   );
@@ -109,7 +109,7 @@ const PickNextCard = () => {
             subtitle={`${item.parentName ? `${item.parentName} · ` : ""}${item.platform} · Since ${formatDate(item.addedAt, "PP")}`}
             onPress={() =>
               router.push({
-                pathname: "/(collection)/[collectionId]",
+                pathname: "/(main)/(collection)/[collectionId]",
                 params: { collectionId: item.collectionId },
               })
             }

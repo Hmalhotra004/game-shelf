@@ -63,7 +63,7 @@ const CollectionCard = ({ game }: Props) => {
         }}
         onPress={() =>
           router.push({
-            pathname: "/(collection)/[collectionId]",
+            pathname: "/(main)/(collection)/[collectionId]",
             params: { collectionId: game.id },
           })
         }

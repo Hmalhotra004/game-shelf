@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
+import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
@@ -10,14 +11,14 @@ import { useThemeStore } from "@/store/useThemeStore";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MAX_NOTES_CHARACTERS } from "@repo/schemas/schemas/playthrough";
 import { GameType } from "@repo/schemas/types/index";
-import { isCompletionStatus } from "@repo/utils/lib/utils";
 import { addCompletionMutationOptions } from "@repo/utils/mutations/completion";
-import { getGameBasicInfo } from "@repo/utils/queries/user";
+import { deletePlaythroughMutationOptions } from "@repo/utils/mutations/playthrough";
+import { getByIdPlayQueryOptions } from "@repo/utils/queries/playthrough";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ImageIcon } from "lucide-react-native";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
@@ -41,9 +42,9 @@ import {
   FormTimePicker,
 } from "@/components/form/form";
 
-const AddCompletion = () => {
-  const { gameType, id } = useLocalSearchParams<{
-    id: string;
+const FinishPlaythrough = () => {
+  const { playthroughId, gameType } = useLocalSearchParams<{
+    playthroughId: string;
     gameType: GameType;
   }>();
 
@@ -52,20 +53,20 @@ const AddCompletion = () => {
   const theme = useThemeStore((s) => s.theme);
 
   const isDlc = gameType === "DLC";
+  const [deleteAfter, setDeleteAfter] = useState(false);
+  const initialized = useRef(false);
 
-  const { data: game, isLoading: isLoadingGame } = useQuery(
-    getGameBasicInfo(api, true, id, gameType),
+  const { data, isLoading, isError, refetch } = useQuery(
+    getByIdPlayQueryOptions(api, true, playthroughId, gameType),
   );
 
   const addCompletion = useMutation(
-    addCompletionMutationOptions(
-      api,
-      queryClient,
-      (err) => handleError(err),
-      () => {
-        showToast("success", "Completion Added");
-        router.dismissTo({ pathname: "/(tabs)/completion" });
-      },
+    addCompletionMutationOptions(api, queryClient, (err) => handleError(err)),
+  );
+
+  const deletePlaythrough = useMutation(
+    deletePlaythroughMutationOptions(api, queryClient, (err) =>
+      handleError(err),
     ),
   );
 
@@ -78,12 +79,35 @@ const AddCompletion = () => {
       totalPlaytime: 0,
       platform: "PC",
       PSVersion: null,
-      completedAt: null,
+      completedAt: new Date().toISOString(),
       notes: null,
-      collectionId: isDlc ? undefined : id,
-      dlcId: isDlc ? id : undefined,
+      collectionId: undefined,
+      dlcId: undefined,
+      playthroughId: playthroughId,
     },
   });
+
+  // prefill once from the playthrough (a refetch must not wipe the user's edits)
+  useEffect(() => {
+    if (!data || initialized.current) return;
+    initialized.current = true;
+
+    form.reset({
+      gameType,
+      completionStyle: "Story",
+      completionStatus: "Story Completed",
+      totalPlaytime: data.totalSeconds ?? 0,
+      platform: data.platform,
+      PSVersion: data.PSVersion?.length === 1 ? data.PSVersion[0] : null,
+      completedAt: new Date().toISOString(),
+      notes: null,
+      collectionId: isDlc ? undefined : (data.collectionId ?? undefined),
+      dlcId: isDlc ? (data.dlcId ?? undefined) : undefined,
+      playthroughId,
+    });
+  }, [data, form, gameType, isDlc, playthroughId]);
+
+  const isPending = addCompletion.isPending || deletePlaythrough.isPending;
 
   const notes = useWatch({ control: form.control, name: "notes" });
   const selectedPlatform = useWatch({
@@ -92,39 +116,62 @@ const AddCompletion = () => {
   });
 
   async function onSubmit(values: CreateCompletionSchemaType) {
-    await addCompletion.mutateAsync(values);
+    try {
+      await addCompletion.mutateAsync(values);
+    } catch {
+      return; // error toast comes from the mutation's onError
+    }
+
+    if (deleteAfter) {
+      try {
+        await deletePlaythrough.mutateAsync(playthroughId);
+      } catch {
+        // completion is saved; the error toast already explained the failure
+      }
+    }
+
+    showToast(
+      "success",
+      deleteAfter ? "Playthrough finished and deleted" : "Playthrough finished",
+    );
+    router.dismissTo({ pathname: "/(main)/(tabs)/completion" });
   }
 
-  const isPending = addCompletion.isPending;
-
-  useEffect(() => {
-    if (!game) return;
-
-    if (game.status && isCompletionStatus(game.status)) {
-      form.setValue("completionStatus", game.status);
-    }
-
-    if (game.platform) form.setValue("platform", game.platform);
-
-    if (game.PSVersion.length > 0) {
-      if (game.PSVersion.length === 1)
-        form.setValue("PSVersion", game.PSVersion[0]);
-    }
-  }, [game, form]);
-
-  if (isLoadingGame || !game) {
+  if (isLoading) {
     return (
       <View className="flex-1">
         <Header />
 
-        <View className="flex-1 items-center justify-center">
-          <Loader />
+        <ScreenWrapper paddingTop={16}>
+          <View className="flex-1 items-center justify-center">
+            <Loader />
+          </View>
+        </ScreenWrapper>
+      </View>
+    );
+  }
+
+  if (isError || !data) {
+    return (
+      <View className="flex-1">
+        <Header />
+
+        <View className="flex-1 items-center justify-center gap-3">
+          <Text className="text-muted-foreground">
+            Couldn&apos;t load this playthrough.
+          </Text>
+          <Button
+            variant="outline"
+            onPress={() => refetch()}
+          >
+            <Text>Try again</Text>
+          </Button>
         </View>
       </View>
     );
   }
 
-  const imageUri = game?.customImage ?? game.image;
+  const imageUri = data.customImage ?? data.image;
 
   return (
     <View className="flex-1">
@@ -151,7 +198,7 @@ const AddCompletion = () => {
                 contentFit="cover"
               />
             ) : (
-              <View className="flex-1 items-center justify-center bg-muted">
+              <View className="h-24 w-[72px] items-center justify-center rounded-lg bg-muted">
                 <ImageIcon
                   color={THEME[theme].mutedForeground}
                   size={32}
@@ -161,16 +208,20 @@ const AddCompletion = () => {
 
             <View className="flex-1 gap-1">
               <Text className="text-2xl font-bold tracking-tight">
-                {game.name}
+                {isDlc && data.dlcName ? data.dlcName : data.name}
               </Text>
+              {isDlc && data.dlcName ? (
+                <Text className="text-sm text-muted-foreground">
+                  {data.name}
+                </Text>
+              ) : null}
               <Text className="text-sm text-muted-foreground">
-                Fill in the details below to add this game to your completion.
+                Review the details below to finish this playthrough.
               </Text>
             </View>
           </View>
 
           <View className="gap-4">
-            {/* Style + Status */}
             <FormSelectSheet
               name="completionStyle"
               control={form.control}
@@ -193,15 +244,14 @@ const AddCompletion = () => {
                 control={form.control}
                 label="PS Version*"
                 options={
-                  game.PSVersion?.length
-                    ? opts(...game.PSVersion)
+                  data.PSVersion?.length
+                    ? opts(...data.PSVersion)
                     : PS_VERSION_OPTIONS
                 }
                 disabled={isPending}
               />
             )}
 
-            {/* Completed date */}
             <FormDatePicker
               name="completedAt"
               control={form.control}
@@ -209,7 +259,6 @@ const AddCompletion = () => {
               disabled={isPending}
             />
 
-            {/* Playtime */}
             <FormTimePicker
               name="totalPlaytime"
               control={form.control}
@@ -242,6 +291,22 @@ const AddCompletion = () => {
                 </Text>
               </View>
             </View>
+
+            {/* Delete playthrough after finishing */}
+            <View className="flex-row items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
+              <View className="flex-1 gap-0.5">
+                <Text className="font-semibold">Delete playthrough</Text>
+                <Text className="text-xs text-muted-foreground">
+                  Remove this playthrough after the completion is saved.
+                </Text>
+              </View>
+
+              <Switch
+                checked={deleteAfter}
+                onCheckedChange={setDeleteAfter}
+                disabled={isPending}
+              />
+            </View>
           </View>
 
           {/* Actions */}
@@ -251,7 +316,7 @@ const AddCompletion = () => {
               onPress={() => form.handleSubmit(onSubmit)()}
               disabled={isPending}
             >
-              <Text>{isPending ? "Adding..." : "Add Completion"}</Text>
+              <Text>{isPending ? "Saving..." : "Finish Playthrough"}</Text>
             </Button>
 
             <Button
@@ -268,4 +333,4 @@ const AddCompletion = () => {
   );
 };
 
-export default AddCompletion;
+export default FinishPlaythrough;

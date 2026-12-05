@@ -48,7 +48,7 @@ const config: ExpoConfig = {
         resizeMode: "contain",
         dark: {
           image: "./assets/images/splash-icon-dark.png",
-          backgroundColor: "#000000",
+          backgroundColor: "#0A0A0A",
         },
       },
     ],

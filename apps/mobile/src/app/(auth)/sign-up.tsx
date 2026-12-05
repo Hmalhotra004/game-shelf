@@ -43,7 +43,7 @@ const SignUp = () => {
       },
       {
         onSuccess: () => {
-          router.replace({ pathname: "/(tabs)" });
+          router.replace({ pathname: "/(main)/(tabs)" });
         },
         onError: ({ error: err }) => {
           setError(err.message);
