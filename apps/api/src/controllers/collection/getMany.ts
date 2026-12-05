@@ -179,7 +179,7 @@ export const getMany = async (req: Request, res: Response) => {
         .where(
           and(
             inArray(playthrough.collectionId, ids),
-            notInArray(playthrough.status, ["Completed", "Archived"]),
+            notInArray(playthrough.status, ["Completed"]),
           ),
         )
         .groupBy(playthrough.collectionId),
@@ -222,7 +222,7 @@ export const getMany = async (req: Request, res: Response) => {
         .where(
           and(
             inArray(dlc.collectionId, ids),
-            notInArray(playthrough.status, ["Completed", "Archived"]),
+            notInArray(playthrough.status, ["Completed"]),
           ),
         )
         .groupBy(dlc.collectionId),
