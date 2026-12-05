@@ -4,6 +4,7 @@ import { useThemeStore } from "@/store/useThemeStore";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { DARK_BG, LIGHT_BG } from "@repo/utils/constants";
 import { PortalHost } from "@rn-primitives/portal";
+import { useTanStackQueryDevTools } from "@rozenite/tanstack-query-plugin";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -50,6 +51,8 @@ export default function RootLayout() {
       }),
     [],
   );
+
+  useTanStackQueryDevTools(queryClient);
 
   if (!themeHydrated) return null;
 
