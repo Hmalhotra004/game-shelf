@@ -5,11 +5,15 @@ import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { useThemeStore } from "@/store/useThemeStore";
 import type { SearchGameClientResponse } from "@repo/schemas/types/igdb";
-import { searchGameQueryOptions } from "@repo/utils/queries/igdb";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { RefObject, useCallback, useEffect, useMemo, useState } from "react";
 import { BackHandler, Text, View } from "react-native";
+
+import {
+  getByIdQueryOptions,
+  searchGameQueryOptions,
+} from "@repo/utils/queries/igdb";
 
 import {
   BottomSheetBackdrop,
@@ -33,6 +37,7 @@ const SearchBottomSheet = ({ sheetRef }: Props) => {
 
   const theme = useThemeStore((s) => s.theme);
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const canSearch = debouncedSearch.length >= MIN_QUERY_LENGTH;
 
@@ -73,9 +78,13 @@ const SearchBottomSheet = ({ sheetRef }: Props) => {
     searchGameQueryOptions(api, canSearch, debouncedSearch),
   );
 
-  const handlePress = useCallback((id: number) => {
-    setSelectedId((prev) => (prev === id ? null : id));
-  }, []);
+  const handlePress = useCallback(
+    (id: number) => {
+      setSelectedId((prev) => (prev === id ? null : id));
+      queryClient.query(getByIdQueryOptions(api, id));
+    },
+    [queryClient],
+  );
 
   const handleAddToWishlist = useCallback((game: Game) => {
     // TODO: wishlist mutation
@@ -84,6 +93,8 @@ const SearchBottomSheet = ({ sheetRef }: Props) => {
 
   const handleAddToCollection = useCallback(
     (game: Game) => {
+      sheetRef.current?.dismiss();
+
       if (game.isBundle) {
         router.push({
           pathname: "/(main)/(collection)/add/addBundle",
@@ -101,7 +112,7 @@ const SearchBottomSheet = ({ sheetRef }: Props) => {
         });
       }
     },
-    [router],
+    [router, sheetRef],
   );
 
   const renderItem = useCallback(

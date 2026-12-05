@@ -85,7 +85,9 @@ const Profile = () => {
 
   const logout = () => {
     authClient.signOut({
-      fetchOptions: { onSuccess: () => router.replace("/(auth)") },
+      fetchOptions: {
+        // onSuccess: () => router.replace({ pathname: "/(auth)/login" }),
+      },
     });
   };
 

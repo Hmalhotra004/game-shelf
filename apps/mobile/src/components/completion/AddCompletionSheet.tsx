@@ -47,6 +47,8 @@ const AddCompletionSheet = ({ sheetRef }: Props) => {
   const handleConfirm = async (id: string, tab?: GameType) => {
     const gameType = tab ?? "Game";
 
+    sheetRef.current?.close();
+
     router.push({
       pathname: "/(main)/(completion)/addCompletion",
       params: { id, gameType },

@@ -117,9 +117,11 @@ const AddCompletion = () => {
       <View className="flex-1">
         <Header />
 
-        <View className="flex-1 items-center justify-center">
-          <Loader />
-        </View>
+        <ScreenWrapper paddingTop={16}>
+          <View className="flex-1 items-center justify-center">
+            <Loader />
+          </View>
+        </ScreenWrapper>
       </View>
     );
   }
