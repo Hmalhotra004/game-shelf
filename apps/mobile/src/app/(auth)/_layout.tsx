@@ -1,7 +1,12 @@
 import { useSession } from "@/hooks/useSession";
+import { DARK_BG, LIGHT_BG } from "@repo/utils/constants";
 import { Redirect, Stack, useSegments } from "expo-router";
+import { useColorScheme } from "nativewind";
 
 export default function AuthLayout() {
+  const { colorScheme } = useColorScheme();
+  const bg = colorScheme === "dark" ? DARK_BG : LIGHT_BG;
+
   const { session, isPending } = useSession();
   const segments = useSegments();
 
@@ -18,7 +23,8 @@ export default function AuthLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: "slide_from_right",
+        animation: "ios_from_right",
+        contentStyle: { backgroundColor: bg },
       }}
     >
       <Stack.Screen name="login" />
