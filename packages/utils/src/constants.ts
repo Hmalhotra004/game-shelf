@@ -17,3 +17,6 @@ export const GenericErrorMessage = "Something Went Wrong!";
 export const REPO = "Hmalhotra004/game-shelf";
 export const RELEASES_URL =
   "https://github.com/Hmalhotra004/game-shelf/releases/latest";
+
+export const DARK_BG = "#0A0A0A";
+export const LIGHT_BG = "#FFFFFF";

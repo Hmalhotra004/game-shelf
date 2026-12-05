@@ -26,25 +26,25 @@ export const SCREENS: Partial<Record<AppRoute, ScreenMeta>> = {
   // (collection)/[id]
   "/[collectionId]": { title: "Game", showHeader: false },
   "/[collectionId]/edit": { title: "Edit Game", showAvatar: false },
-  "/(collection)/[collectionId]/edit-images": {
+  "/(main)/(collection)/[collectionId]/edit-images": {
     title: "Edit Images",
     showAvatar: false,
   },
-  "/(collection)/[collectionId]/casual-sessions": {
+  "/(main)/(collection)/[collectionId]/casual-sessions": {
     title: "Casual Sessions",
     showAvatar: false,
   },
-  "/(collection)/[collectionId]/manage-dlcs": {
+  "/(main)/(collection)/[collectionId]/manage-dlcs": {
     title: "Manage DLCs",
     showAvatar: false,
   },
-  "/(collection)/[collectionId]/manage-micro": {
+  "/(main)/(collection)/[collectionId]/manage-micro": {
     title: "Manage Microtransactions",
     showAvatar: false,
   },
 
   // (playthrough)/[id]
-  "/(playthrough)/[playthroughId]/finish": {
+  "/(main)/(playthrough)/[playthroughId]/finish": {
     title: "Finish Playthrough",
     showHeader: false,
     showAvatar: false,

@@ -7,8 +7,7 @@ export default function AuthLayout() {
 
   if (isPending) return null;
 
-  if (session?.user.emailVerified)
-    return <Redirect href={{ pathname: "/(tabs)" }} />;
+  if (session?.user.emailVerified) return <Redirect href="/(main)/(tabs)" />;
 
   const onVerifyScreen = segments[segments.length - 1] === "email-verification";
 
@@ -21,6 +20,11 @@ export default function AuthLayout() {
         headerShown: false,
         animation: "slide_from_right",
       }}
-    />
+    >
+      <Stack.Screen name="login" />
+      <Stack.Screen name="sign-up" />
+      <Stack.Screen name="email-verification" />
+      <Stack.Screen name="forgot-password" />
+    </Stack>
   );
 }
