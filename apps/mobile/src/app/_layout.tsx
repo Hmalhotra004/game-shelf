@@ -15,6 +15,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
+import SplashOverlay from "@/components/SplashOverlay";
 import "../globals.css";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -76,6 +77,7 @@ export default function RootLayout() {
                 </Stack>
 
                 <Toast />
+                <SplashOverlay />
                 <AppUpdateGate />
                 <PortalHost />
               </SafeAreaProvider>

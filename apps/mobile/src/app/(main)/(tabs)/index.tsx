@@ -5,14 +5,17 @@ import OverviewTitles from "@/components/home/OverviewTitles";
 import PickNextCard from "@/components/home/PickNextCard";
 import WeeklyPlaytimeChart from "@/components/home/WeeklyPlayTimeChart";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
+import { useSplashStore } from "@/store/useSplashStore";
 import { StatsQueryKeys } from "@repo/utils/queries/stats";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 
 const HomePage = () => {
-  const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
+  const queryClient = useQueryClient();
+
+  const hideSplash = useSplashStore((s) => s.hide);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -26,7 +29,10 @@ const HomePage = () => {
   }, [queryClient]);
 
   return (
-    <View className="flex-1">
+    <View
+      className="flex-1"
+      onLayout={() => requestAnimationFrame(hideSplash)}
+    >
       <Header />
 
       <ScreenWrapper paddingTop={16}>

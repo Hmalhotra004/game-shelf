@@ -1,5 +1,6 @@
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { useSession } from "@/hooks/useSession";
+import { useSplashStore } from "@/store/useSplashStore";
 import { useThemeStore } from "@/store/useThemeStore";
 import { Image } from "expo-image";
 import { Redirect } from "expo-router";
@@ -16,7 +17,22 @@ const Home = () => {
     if (hydrated) SplashScreen.hideAsync().catch(() => {});
   }, [hydrated]);
 
-  if (hydrated && !isPending) {
+  const showSplash = useSplashStore((s) => s.show);
+  const hideSplash = useSplashStore((s) => s.hide);
+
+  const ready = hydrated && !isPending;
+  const signedIn = !!session?.user.emailVerified;
+
+  useEffect(() => {
+    showSplash();
+  }, [showSplash]);
+
+  // Going to login or email-verification: nothing else will hide the overlay
+  useEffect(() => {
+    if (ready && !signedIn) hideSplash();
+  }, [ready, signedIn, hideSplash]);
+
+  if (ready) {
     if (!session) return <Redirect href="/(auth)/login" />;
     if (!session.user.emailVerified)
       return <Redirect href="/(auth)/email-verification" />;
