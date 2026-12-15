@@ -77,6 +77,9 @@ module.exports = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      fontFamily: {
+        sans: ["Outfit"],
+      },
       fontSize: {
         "2xs": "10px",
         "3xs": "8px",
