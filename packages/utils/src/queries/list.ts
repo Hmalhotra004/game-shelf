@@ -3,17 +3,18 @@ import { queryOptions } from "@tanstack/react-query";
 import { AxiosInstance } from "axios";
 
 export const ListQueryKeys = {
-  all: ["Lists"] as const,
+  all: (userId: string) => ["Lists", userId] as const,
 
-  getMany: () => [...ListQueryKeys.all] as const,
+  getMany: (userId: string) => [...ListQueryKeys.all(userId)] as const,
 };
 
-export const listGetManyQueryOptions = (api: AxiosInstance) =>
+export const listGetManyQueryOptions = (api: AxiosInstance, userId?: string) =>
   queryOptions({
-    queryKey: ListQueryKeys.getMany(),
+    queryKey: ListQueryKeys.getMany(userId ?? ""),
     queryFn: async () => {
       const response = await api.get<Array<ListType>>(`/list`);
 
       return response.data;
     },
+    enabled: !!userId,
   });
