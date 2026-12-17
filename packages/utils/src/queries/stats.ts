@@ -16,41 +16,52 @@ import {
 
 // Keys
 export const StatsQueryKeys = {
-  all: () => ["Stats"] as const,
+  all: (userId: string) => ["Stats", userId] as const,
 
-  homeStats: () => [...StatsQueryKeys.all(), "homeStats"] as const,
+  homeStats: (userId: string) =>
+    [...StatsQueryKeys.all(userId), "homeStats"] as const,
 
-  getOverview: () => [...StatsQueryKeys.homeStats(), "getOverview"] as const,
+  getOverview: (userId: string) =>
+    [...StatsQueryKeys.homeStats(userId), "getOverview"] as const,
 
-  homeActivity: () => [...StatsQueryKeys.homeStats(), "Activity"] as const,
+  homeActivity: (userId: string) =>
+    [...StatsQueryKeys.homeStats(userId), "Activity"] as const,
 
-  getWeeklyPlaytime: (params: WeekStatsQueryType) =>
-    [...StatsQueryKeys.homeStats(), "getWeeklyPlaytime", params] as const,
+  getWeeklyPlaytime: (userId: string, params: WeekStatsQueryType) =>
+    [...StatsQueryKeys.homeStats(userId), "getWeeklyPlaytime", params] as const,
 
-  homeOnHold: () => [...StatsQueryKeys.homeStats(), "OnHold"] as const,
+  homeOnHold: (userId: string) =>
+    [...StatsQueryKeys.homeStats(userId), "OnHold"] as const,
 
-  homePickNextAll: () => [...StatsQueryKeys.homeStats(), "PickNext"] as const,
-  homePickNext: (exclude?: string) =>
-    [...StatsQueryKeys.homeStats(), "PickNext", exclude ?? null] as const,
+  homePickNextAll: (userId: string) =>
+    [...StatsQueryKeys.homeStats(userId), "PickNext"] as const,
+
+  homePickNext: (userId: string, exclude?: string) =>
+    [...StatsQueryKeys.homeStats(userId), "PickNext", exclude ?? null] as const,
 };
 
-export const getOverviewStatsQueryOptions = (api: AxiosInstance) =>
+export const getOverviewStatsQueryOptions = (
+  api: AxiosInstance,
+  userId?: string,
+) =>
   queryOptions({
-    queryKey: StatsQueryKeys.getOverview(),
+    queryKey: StatsQueryKeys.getOverview(userId ?? ""),
     queryFn: async () => {
       const response =
         await api.get<getOverViewStatResponse>(`/stats/getOverview`);
 
       return response.data;
     },
+    enabled: !!userId,
   });
 
 export const getWeeklyPlaytimeStatsQueryOptions = (
   api: AxiosInstance,
   params: WeekStatsQueryType,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: StatsQueryKeys.getWeeklyPlaytime(params),
+    queryKey: StatsQueryKeys.getWeeklyPlaytime(userId ?? "", params),
     queryFn: async ({ signal }) => {
       const response = await api.get<WeeklyPlaytimeResponse>(
         `/stats/getWeeklyPlaytime`,
@@ -58,11 +69,16 @@ export const getWeeklyPlaytimeStatsQueryOptions = (
       );
       return response.data;
     },
+    enabled: !!userId,
   });
 
-export const getPickNextQueryOptions = (api: AxiosInstance, exclude?: string) =>
+export const getPickNextQueryOptions = (
+  api: AxiosInstance,
+  userId?: string,
+  exclude?: string,
+) =>
   queryOptions({
-    queryKey: StatsQueryKeys.homePickNext(exclude),
+    queryKey: StatsQueryKeys.homePickNext(userId ?? "", exclude),
     queryFn: async ({ signal }) => {
       const response = await api.get<HomePickNextResponse>(
         `/stats/getPickNext`,
@@ -74,11 +90,15 @@ export const getPickNextQueryOptions = (api: AxiosInstance, exclude?: string) =>
 
       return response.data;
     },
+    enabled: !!userId,
   });
 
-export const getHomeActivityQueryOptions = (api: AxiosInstance) =>
+export const getHomeActivityQueryOptions = (
+  api: AxiosInstance,
+  userId?: string,
+) =>
   queryOptions({
-    queryKey: StatsQueryKeys.homeActivity(),
+    queryKey: StatsQueryKeys.homeActivity(userId ?? ""),
     queryFn: async ({ signal }) => {
       const response = await api.get<HomeActivityResponse>(
         `/stats/getHomeActivity`,
@@ -87,11 +107,15 @@ export const getHomeActivityQueryOptions = (api: AxiosInstance) =>
 
       return response.data;
     },
+    enabled: !!userId,
   });
 
-export const getHomeOnHoldQueryOptions = (api: AxiosInstance) =>
+export const getHomeOnHoldQueryOptions = (
+  api: AxiosInstance,
+  userId?: string,
+) =>
   queryOptions({
-    queryKey: StatsQueryKeys.homeOnHold(),
+    queryKey: StatsQueryKeys.homeOnHold(userId ?? ""),
     queryFn: async ({ signal }) => {
       const response = await api.get<HomeOnHoldResponse>(
         `/stats/getHomeOnHold`,
@@ -100,4 +124,5 @@ export const getHomeOnHoldQueryOptions = (api: AxiosInstance) =>
 
       return response.data;
     },
+    enabled: !!userId,
   });

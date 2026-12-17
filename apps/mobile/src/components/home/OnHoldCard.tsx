@@ -1,6 +1,7 @@
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError } from "@/lib/utils";
 import { HomeOnHoldItem } from "@repo/schemas/types/homeStats";
@@ -25,9 +26,10 @@ import {
 const OnHoldCard = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const { data, isLoading, isError, refetch, error } = useQuery(
-    getHomeOnHoldQueryOptions(api),
+    getHomeOnHoldQueryOptions(api, userId),
   );
 
   // a playthrough that is On Hold goes back to Active
