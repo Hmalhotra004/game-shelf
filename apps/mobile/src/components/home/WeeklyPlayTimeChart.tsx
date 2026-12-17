@@ -3,6 +3,7 @@ import { ErrorState } from "@/components/ErrorState";
 import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ import {
 
 const WeeklyPlaytimeChart = () => {
   const { width } = useWindowDimensions();
+  const userId = useUserId();
   const theme = useThemeStore((s) => s.theme);
   const colors = THEME[theme];
 
@@ -35,7 +37,11 @@ const WeeklyPlaytimeChart = () => {
   const todayKey = format(new Date(), DAY_FORMAT);
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery(
-    getWeeklyPlaytimeStatsQueryOptions(api, { today: todayKey, offset }),
+    getWeeklyPlaytimeStatsQueryOptions(
+      api,
+      { today: todayKey, offset },
+      userId,
+    ),
   );
 
   const changeWeek = (next: number) => {
