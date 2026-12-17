@@ -22,7 +22,7 @@ const Accounts = () => {
     getSteamProfileQueryOptions(api, !!steamId, session?.user.id),
   );
   const { data: psn, isLoading: isLoadingPSN } = useQuery(
-    getPSNProfileQueryOptions(api, !!PSNAccountId),
+    getPSNProfileQueryOptions(api, !!PSNAccountId, session?.user.id),
   );
 
   return (

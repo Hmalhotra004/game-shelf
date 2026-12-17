@@ -42,7 +42,12 @@ const Playstation = () => {
   const canSearch = debouncedSearch.length >= MIN_QUERY_LENGTH;
 
   const { data, isFetching, isError } = useQuery(
-    searchPSNByUsernameQueryOptions(api, canSearch, debouncedSearch),
+    searchPSNByUsernameQueryOptions(
+      api,
+      canSearch,
+      debouncedSearch,
+      session?.user.id,
+    ),
   );
 
   const form = useForm<LinkPSNAccountSchemaType>({

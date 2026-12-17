@@ -4,12 +4,13 @@ import { queryOptions } from "@tanstack/react-query";
 import { AxiosInstance } from "axios";
 
 export const PSNQueryKeys = {
-  all: ["PSN"] as const,
+  all: (userId: string) => ["PSN", userId] as const,
 
-  getProfile: () => [...PSNQueryKeys.all, "getProfile"] as const,
+  getProfile: (userId: string) =>
+    [...PSNQueryKeys.all(userId), "getProfile"] as const,
 
-  searchByUsername: (query: string) => [
-    ...PSNQueryKeys.all,
+  searchByUsername: (userId: string, query: string) => [
+    ...PSNQueryKeys.all(userId),
     "searchByUsername",
     query,
   ],
@@ -18,24 +19,26 @@ export const PSNQueryKeys = {
 export const getPSNProfileQueryOptions = (
   api: AxiosInstance,
   enabled: boolean,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: PSNQueryKeys.getProfile(),
+    queryKey: PSNQueryKeys.getProfile(userId ?? ""),
     queryFn: async () => {
       const response = await api.get<AccountProfileType>(`/PSN/getProfile`);
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });
 
 export const searchPSNByUsernameQueryOptions = (
   api: AxiosInstance,
   enabled: boolean,
   query: string,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: PSNQueryKeys.searchByUsername(query),
+    queryKey: PSNQueryKeys.searchByUsername(userId ?? "", query),
     queryFn: async () => {
       const response = await api.get<SearchByUsernamePSNType[]>(
         `/PSN/searchByUsername`,
@@ -44,5 +47,5 @@ export const searchPSNByUsernameQueryOptions = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });
