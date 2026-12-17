@@ -5,80 +5,30 @@ import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
 import { authClient } from "@/lib/authClient";
-import { AppRoute } from "@/lib/screens";
+import { MENU } from "@/lib/profileMenu";
 import { THEME } from "@/lib/theme";
+import { useSplashStore } from "@/store/useSplashStore";
 import { useThemeStore } from "@/store/useThemeStore";
+import { useCollectionFilterStore } from "@repo/utils/store/useCollectionFilterStore";
+import { useCompletionFilterStore } from "@repo/utils/store/useCompletionFilterStore";
+import { usePlaythroughFilterStore } from "@repo/utils/store/usePlaythroughFilterStore";
+import { useQueryClient } from "@tanstack/react-query";
 import * as Application from "expo-application";
 import { useRouter } from "expo-router";
+import { ChevronRightIcon, LogOutIcon } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-
-import {
-  ChevronRightIcon,
-  HeartIcon,
-  InfoIcon,
-  Link2Icon,
-  LogOutIcon,
-  SettingsIcon,
-  UsersIcon,
-  type LucideIcon,
-} from "lucide-react-native";
-
-type MenuItem = {
-  label: string;
-  icon: LucideIcon;
-  href: AppRoute;
-  disabled: boolean;
-};
-
-const MENU: MenuItem[] = [
-  // {
-  //   label: "Manage Lists",
-  //   icon: ListIcon,
-  //   href: "/(profile)/lists",
-  //   disabled: true,
-  // },
-  {
-    label: "Manage WishList",
-    icon: HeartIcon,
-    href: "/wishlist",
-    disabled: true,
-  },
-  {
-    label: "Switch Account",
-    icon: UsersIcon,
-    href: "/switch-account",
-    disabled: false,
-  },
-  {
-    label: "Manage Accounts",
-    icon: Link2Icon,
-    href: "/accounts",
-    disabled: true,
-  },
-  // {
-  //   label: "Stats",
-  //   icon: BarChart3Icon,
-  //   href: "/(profile)/stats",
-  //   disabled: true,
-  // },
-  {
-    label: "Settings",
-    icon: SettingsIcon,
-    href: "/settings",
-    disabled: true,
-  },
-  {
-    label: "About",
-    icon: InfoIcon,
-    href: "/about",
-    disabled: true,
-  },
-];
 
 const Profile = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
+  const showSplash = useSplashStore((s) => s.show);
+
   const { data: session } = authClient.useSession();
+
+  const resetCollectionFilters = useCollectionFilterStore((s) => s.reset);
+  const resetPlaythroughFilters = usePlaythroughFilterStore((s) => s.reset);
+  const resetCompletionFilters = useCompletionFilterStore((s) => s.reset);
 
   const [LogoutSheet, confirmLogout] = useConfirmSheet(
     "Log out?",
@@ -90,12 +40,39 @@ const Profile = () => {
   const user = session?.user;
   const initials = (user?.name ?? user?.email ?? "?").slice(0, 2).toUpperCase();
 
-  const logout = () => {
-    authClient.signOut({
-      fetchOptions: {
-        // onSuccess: () => router.replace({ pathname: "/(auth)/login" }),
-      },
+  const logout = async () => {
+    showSplash();
+    const token = session?.session.token;
+
+    if (!token) {
+      await authClient.signOut();
+      return;
+    }
+
+    // list before revoking, while the active session is still valid
+    const list = await authClient.multiSession.listDeviceSessions();
+    const next = list.data?.find((s) => s.session.token !== token);
+
+    const revoked = await authClient.multiSession.revoke({
+      sessionToken: token,
     });
+    if (revoked.error) return;
+
+    queryClient.clear();
+    resetCollectionFilters();
+    resetPlaythroughFilters();
+    resetCompletionFilters();
+
+    if (next) {
+      const res = await authClient.multiSession.setActive({
+        sessionToken: next.session.token,
+      });
+      router.dismissTo({ pathname: "/(main)/(tabs)" });
+      if (!res.error) return;
+    }
+
+    // no other account, or switching failed: clear everything
+    await authClient.signOut();
   };
 
   const onLogoutPress = async () => {

@@ -7,6 +7,9 @@ import { Text } from "@/components/ui/text";
 import { authClient } from "@/lib/authClient";
 import { cn } from "@/lib/utils";
 import { getCurrentSessionsQueryOptions } from "@repo/utils/queries/user";
+import { useCollectionFilterStore } from "@repo/utils/store/useCollectionFilterStore";
+import { useCompletionFilterStore } from "@repo/utils/store/useCompletionFilterStore";
+import { usePlaythroughFilterStore } from "@repo/utils/store/usePlaythroughFilterStore";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
@@ -16,6 +19,10 @@ const SwitchAccount = () => {
   const queryClient = useQueryClient();
   const { data: current } = authClient.useSession();
 
+  const resetCollectionFilters = useCollectionFilterStore((s) => s.reset);
+  const resetPlaythroughFilters = usePlaythroughFilterStore((s) => s.reset);
+  const resetCompletionFilters = useCompletionFilterStore((s) => s.reset);
+
   const { data: sessions, isLoading } = useQuery(
     getCurrentSessionsQueryOptions(authClient),
   );
@@ -24,8 +31,12 @@ const SwitchAccount = () => {
     const res = await authClient.multiSession.setActive({ sessionToken });
     if (res.error) return;
     queryClient.clear();
-    // also reset the collection/completion/playthrough filter stores here
-    router.replace("/(tabs)");
+
+    resetCollectionFilters();
+    resetPlaythroughFilters();
+    resetCompletionFilters();
+
+    router.dismissTo("/(main)/(tabs)");
   };
 
   return (
@@ -52,44 +63,49 @@ const SwitchAccount = () => {
               ))}
             </View>
           ) : (
-            sessions?.map((s) => (
-              <Pressable
-                key={s.session.token}
-                onPress={() => switchTo(s.session.token)}
-                className={cn(
-                  "rounded-2xl border border-border bg-card p-4 active:bg-muted",
-                  s.session.id === current?.session.id && "border-primary",
-                )}
-              >
-                <View className="flex-row items-center gap-2">
-                  <Avatar
-                    alt={s.user?.name ?? "Profile"}
-                    className="size-14"
-                  >
-                    {s.user?.image ? (
-                      <AvatarImage source={{ uri: s.user.image }} />
-                    ) : null}
-                    <AvatarFallback>
-                      <Text className="text-xl font-semibold">
-                        {(s.user?.name ?? s.user?.email ?? "?")
-                          .slice(0, 2)
-                          .toUpperCase()}
-                      </Text>
-                    </AvatarFallback>
-                  </Avatar>
+            sessions?.map((s) => {
+              const isActive = s.session.token === current?.session.token;
 
-                  <View>
-                    <Text className="font-semibold">{s.user.name}</Text>
-                    <Text className="text-sm text-muted-foreground">
-                      {s.user.email}
-                    </Text>
-                    {s.session.id === current?.session.id ? (
-                      <Text className="text-xs text-primary">Active</Text>
-                    ) : null}
+              return (
+                <Pressable
+                  key={s.session.token}
+                  onPress={() => !isActive && switchTo(s.session.token)}
+                  disabled={isActive}
+                  className={cn(
+                    "rounded-2xl border border-border bg-card p-4 active:bg-muted",
+                    isActive && "border-primary",
+                  )}
+                >
+                  <View className="flex-row items-center gap-2">
+                    <Avatar
+                      alt={s.user?.name ?? "Profile"}
+                      className="size-14"
+                    >
+                      {s.user?.image ? (
+                        <AvatarImage source={{ uri: s.user.image }} />
+                      ) : null}
+                      <AvatarFallback>
+                        <Text className="text-xl font-semibold">
+                          {(s.user?.name ?? s.user?.email ?? "?")
+                            .slice(0, 2)
+                            .toUpperCase()}
+                        </Text>
+                      </AvatarFallback>
+                    </Avatar>
+
+                    <View>
+                      <Text className="font-semibold">{s.user.name}</Text>
+                      <Text className="text-sm text-muted-foreground">
+                        {s.user.email}
+                      </Text>
+                      {isActive ? (
+                        <Text className="text-xs text-primary">Active</Text>
+                      ) : null}
+                    </View>
                   </View>
-                </View>
-              </Pressable>
-            ))
+                </Pressable>
+              );
+            })
           )}
 
           <Button

@@ -1,7 +1,8 @@
+import { Text } from "@/components/ui/text";
 import { THEME } from "@/lib/theme";
 import { useThemeStore } from "@/store/useThemeStore";
 import type { LucideIcon } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 interface Props {
   icon: LucideIcon;

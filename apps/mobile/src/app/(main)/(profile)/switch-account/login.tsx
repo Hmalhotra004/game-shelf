@@ -8,22 +8,31 @@ import { THEME } from "@/lib/theme";
 import { useThemeStore } from "@/store/useThemeStore";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginSchemaType } from "@repo/schemas/schemas/auth";
+import { useCollectionFilterStore } from "@repo/utils/store/useCollectionFilterStore";
+import { useCompletionFilterStore } from "@repo/utils/store/useCompletionFilterStore";
+import { usePlaythroughFilterStore } from "@repo/utils/store/usePlaythroughFilterStore";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { LibraryIcon } from "lucide-react-native";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import {
   KeyboardAwareScrollView,
   KeyboardController,
 } from "react-native-keyboard-controller";
 
-const Login = () => {
+const SwitchAccountLogin = () => {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
   const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const resetCollectionFilters = useCollectionFilterStore((s) => s.reset);
+  const resetPlaythroughFilters = usePlaythroughFilterStore((s) => s.reset);
+  const resetCompletionFilters = useCompletionFilterStore((s) => s.reset);
   const theme = useThemeStore((s) => s.theme);
 
   const form = useForm<LoginSchemaType>({
@@ -42,7 +51,12 @@ const Login = () => {
       },
       {
         onSuccess: () => {
-          router.replace({ pathname: "/(main)/(tabs)" });
+          queryClient.clear();
+
+          resetCollectionFilters();
+          resetPlaythroughFilters();
+          resetCompletionFilters();
+          router.dismissTo({ pathname: "/(main)/(tabs)" });
         },
         onError: ({ error: err }) => {
           setError(err.message);
@@ -133,7 +147,7 @@ const Login = () => {
             )}
           </Button>
 
-          <View className="flex-row items-center justify-center gap-1">
+          {/* <View className="flex-row items-center justify-center gap-1">
             <Text className="text-sm text-muted-foreground">
               Don&apos;t have an account?
             </Text>
@@ -146,7 +160,7 @@ const Login = () => {
                 Sign up
               </Text>
             </Pressable>
-          </View>
+          </View> */}
 
           {/* <Text className="mt-2 text-center text-xs text-muted-foreground">
             Steam · PlayStation · Xbox · Epic
@@ -157,4 +171,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default SwitchAccountLogin;
