@@ -12,6 +12,9 @@ export const UserQueryKeys = {
 
   getGameInfo: (id: string, gameType: GameType) =>
     [...UserQueryKeys.all, "getGameInfo", id, gameType] as const,
+
+  getCurrentSessions: () =>
+    [...UserQueryKeys.all, "getCurrentSessions"] as const,
 };
 
 export const userGetCollectionQueryOptions = (
@@ -50,4 +53,24 @@ export const getGameBasicInfo = (
       return response.data;
     },
     enabled,
+  });
+
+type MultiSessionClient<T> = {
+  multiSession: {
+    listDeviceSessions: () => Promise<{ data: T | null; error: unknown }>;
+  };
+};
+
+export const getCurrentSessionsQueryOptions = <T>(
+  authClient: MultiSessionClient<T>,
+) =>
+  queryOptions({
+    queryKey: UserQueryKeys.getCurrentSessions(),
+    queryFn: async () => {
+      const response = await authClient.multiSession.listDeviceSessions();
+
+      return response.data;
+    },
+    staleTime: 0,
+    gcTime: 0,
   });

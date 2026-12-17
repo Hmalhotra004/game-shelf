@@ -19,6 +19,7 @@ import {
   Link2Icon,
   LogOutIcon,
   SettingsIcon,
+  UsersIcon,
   type LucideIcon,
 } from "lucide-react-native";
 
@@ -41,6 +42,12 @@ const MENU: MenuItem[] = [
     icon: HeartIcon,
     href: "/wishlist",
     disabled: true,
+  },
+  {
+    label: "Switch Account",
+    icon: UsersIcon,
+    href: "/switch-account",
+    disabled: false,
   },
   {
     label: "Manage Accounts",
