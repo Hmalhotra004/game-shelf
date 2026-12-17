@@ -24,7 +24,7 @@ const SwitchAccount = () => {
   const resetCompletionFilters = useCompletionFilterStore((s) => s.reset);
 
   const { data: sessions, isLoading } = useQuery(
-    getCurrentSessionsQueryOptions(authClient),
+    getCurrentSessionsQueryOptions(authClient, current?.user.id),
   );
 
   const switchTo = async (sessionToken: string) => {

@@ -5,6 +5,7 @@ import SelectableListSheetCard from "@/components/SelectableListSheetCard";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -43,6 +44,7 @@ const getSearchText = (item: GameItem) => item.name;
 const AddDLC = () => {
   const { igdbId } = useLocalSearchParams<{ igdbId: string }>();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -91,7 +93,7 @@ const AddDLC = () => {
   });
 
   const { data: userGames, isLoading: isLoadingUserGames } = useQuery(
-    userGetCollectionQueryOptions(api, true),
+    userGetCollectionQueryOptions(api, true, userId),
   );
 
   const parentSheetRef = useRef<BottomSheetModal>(null);

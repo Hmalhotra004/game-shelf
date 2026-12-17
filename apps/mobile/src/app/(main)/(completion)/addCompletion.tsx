@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -47,6 +48,8 @@ const AddCompletion = () => {
     gameType: GameType;
   }>();
 
+  const userId = useUserId();
+
   const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
@@ -54,7 +57,7 @@ const AddCompletion = () => {
   const isDlc = gameType === "DLC";
 
   const { data: game, isLoading: isLoadingGame } = useQuery(
-    getGameBasicInfo(api, true, id, gameType),
+    getGameBasicInfo(api, true, id, gameType, userId),
   );
 
   const addCompletion = useMutation(

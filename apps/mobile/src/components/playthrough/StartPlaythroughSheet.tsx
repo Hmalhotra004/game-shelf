@@ -1,4 +1,5 @@
 import SelectableListSheetCard from "@/components/SelectableListSheetCard";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError } from "@/lib/utils";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
@@ -33,9 +34,10 @@ const emptyText = (tab?: GameType) =>
 const StartPlaythroughSheet = ({ sheetRef }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const { data, isLoading, isError, error } = useQuery(
-    userGetCollectionQueryOptions(api, isOpen),
+    userGetCollectionQueryOptions(api, isOpen, userId),
   );
 
   const startPlaythrough = useMutation(
