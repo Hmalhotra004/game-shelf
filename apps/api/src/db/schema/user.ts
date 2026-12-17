@@ -50,7 +50,7 @@ export const account = pgTable("account", {
   id: uuid("id")
     .primaryKey()
     .$defaultFn(() => uuidv7()),
-  issuer: text("issuer").notNull(),
+  issuer: text("issuer"),
   accountId: text("account_id").notNull(),
   providerId: text("provider_id").notNull(),
   userId: uuid("user_id")
