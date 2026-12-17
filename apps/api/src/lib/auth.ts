@@ -4,7 +4,7 @@ import * as schema from "@/db/schema";
 import { expo } from "@better-auth/expo";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { emailOTP, genericOAuth } from "better-auth/plugins";
+import { emailOTP, genericOAuth, multiSession } from "better-auth/plugins";
 import { v7 as uuidv7 } from "uuid";
 import { buildOtpEmail } from "./emailTemplates/OtpEmail";
 import { sendEmail } from "./sendEmail";
@@ -86,6 +86,7 @@ export const auth = betterAuth({
         },
       ],
     }),
+    multiSession(),
     expo(),
     emailOTP({
       storeOTP: "encrypted",
