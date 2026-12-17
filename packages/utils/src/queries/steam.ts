@@ -3,21 +3,23 @@ import { queryOptions } from "@tanstack/react-query";
 import { AxiosInstance } from "axios";
 
 export const SteamQueryKeys = {
-  all: ["Steam"] as const,
+  all: (userId: string) => ["Steam", userId] as const,
 
-  getProfile: () => [...SteamQueryKeys.all, "getProfile"] as const,
+  getProfile: (userId: string) =>
+    [...SteamQueryKeys.all(userId), "getProfile"] as const,
 };
 
 export const getSteamProfileQueryOptions = (
   api: AxiosInstance,
   enabled: boolean,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: SteamQueryKeys.getProfile(),
+    queryKey: SteamQueryKeys.getProfile(userId ?? ""),
     queryFn: async () => {
       const response = await api.get<AccountProfileType>(`/steam/getProfile`);
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });
