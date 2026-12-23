@@ -8,6 +8,7 @@ import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -141,6 +142,7 @@ const CasualSessions = () => {
 
   const theme = useThemeStore((s) => s.theme);
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const addTimeSheetRef = useRef<BottomSheetModal>(null);
   const editSessionSheetRef = useRef<BottomSheetModal>(null);
@@ -168,7 +170,7 @@ const CasualSessions = () => {
     isRefetching,
     refetch,
   } = useInfiniteQuery(
-    collectionGetManyCasualSessionsQueryOptions(api, filters),
+    collectionGetManyCasualSessionsQueryOptions(api, filters, userId),
   );
 
   const sessions = useMemo(
