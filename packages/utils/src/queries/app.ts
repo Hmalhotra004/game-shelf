@@ -49,6 +49,7 @@ export const getReleaseByVersionQueryOptions = (
       const rel = res.data;
       if (rel.draft) return null;
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const apk = rel.assets?.find((a: any) => a.name.endsWith(".apk"));
       if (!apk) return null;
 
@@ -74,7 +75,9 @@ export const getLatestReleaseQueryOptions = (enabled: boolean) =>
       if (response.status !== 200) throw new Error(`GitHub ${response.status}`);
 
       const releases = await response.data;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const rel = releases.find((r: any) => !r.draft); // newest first
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const apk = rel?.assets?.find((a: any) => a.name.endsWith(".apk"));
       if (!rel || !apk) return null;
 
