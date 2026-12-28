@@ -6,6 +6,7 @@ import { AxiosInstance } from "axios";
 export const linkPSNAccountMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -15,7 +16,7 @@ export const linkPSNAccountMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: PSNQueryKeys.getProfile(),
+        queryKey: PSNQueryKeys.getProfile(userId),
       });
       onSuccess?.();
     },

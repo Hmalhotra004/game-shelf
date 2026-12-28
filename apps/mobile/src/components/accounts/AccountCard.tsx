@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { refreshSession } from "@/lib/refreshSession";
 import { THEME } from "@/lib/theme";
@@ -38,6 +39,7 @@ const AccountCard = ({
   const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const [UnLinkSheet, confirmUnlink] = useConfirmSheet(
     "Unlink",
@@ -50,6 +52,7 @@ const AccountCard = ({
     unlinkAccountMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       async () => await refreshSession(),
     ),

@@ -4,6 +4,7 @@ import { FormInput } from "@/components/form/form";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/authClient";
 import { refreshSession } from "@/lib/refreshSession";
@@ -43,12 +44,13 @@ const SteamAccount = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const { data: session } = authClient.useSession();
   const [helpOpen, setHelpOpen] = useState(false);
 
   const link = useMutation(
-    linkSteamAccountMutationOptions(api, queryClient, (err) =>
+    linkSteamAccountMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );

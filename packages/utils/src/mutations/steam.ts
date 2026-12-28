@@ -6,6 +6,7 @@ import { AxiosInstance } from "axios";
 export const linkSteamAccountMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -15,7 +16,7 @@ export const linkSteamAccountMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: SteamQueryKeys.getProfile(),
+        queryKey: SteamQueryKeys.getProfile(userId),
       });
       onSuccess?.();
     },

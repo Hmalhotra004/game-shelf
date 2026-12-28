@@ -7,6 +7,7 @@ import { AxiosInstance } from "axios";
 export const unlinkAccountMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -16,10 +17,10 @@ export const unlinkAccountMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: PSNQueryKeys.getProfile(),
+        queryKey: PSNQueryKeys.getProfile(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: SteamQueryKeys.getProfile(),
+        queryKey: SteamQueryKeys.getProfile(userId),
       });
       onSuccess?.();
     },
