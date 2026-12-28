@@ -41,7 +41,7 @@ const StartPlaythroughSheet = ({ sheetRef }: Props) => {
   );
 
   const startPlaythrough = useMutation(
-    startPlaythroughMutationOptions(api, queryClient, (err) =>
+    startPlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );

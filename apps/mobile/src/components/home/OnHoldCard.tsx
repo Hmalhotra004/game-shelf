@@ -34,14 +34,14 @@ const OnHoldCard = () => {
 
   // a playthrough that is On Hold goes back to Active
   const resumePlaythrough = useMutation(
-    updatePlaythroughMutationOptions(api, queryClient, (err) =>
+    updatePlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );
 
   // a game/DLC that is On Hold has no playthrough to resume, so start one
   const startPlaythrough = useMutation(
-    startPlaythroughMutationOptions(api, queryClient, (err) =>
+    startPlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );

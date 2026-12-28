@@ -45,6 +45,7 @@ const PickNextCard = () => {
     startPlaythroughMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         // the started game is no longer a valid suggestion

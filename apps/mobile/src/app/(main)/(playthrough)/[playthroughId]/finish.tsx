@@ -68,7 +68,7 @@ const FinishPlaythrough = () => {
   );
 
   const deletePlaythrough = useMutation(
-    deletePlaythroughMutationOptions(api, queryClient, (err) =>
+    deletePlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );
