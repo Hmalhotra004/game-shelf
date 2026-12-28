@@ -200,6 +200,7 @@ const CasualSessions = () => {
     addCasualSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => showToast("success", "Session Added"),
     ),
@@ -209,6 +210,7 @@ const CasualSessions = () => {
     updateCasualSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => showToast("success", "Session Updated"),
     ),
@@ -218,6 +220,7 @@ const CasualSessions = () => {
     deleteCasualSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => showToast("success", "Deleted"),
     ),

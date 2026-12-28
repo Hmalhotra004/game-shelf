@@ -26,14 +26,14 @@ type MutationContext = {
 type UpdateVariables = { id: string } & UpdateCasualSessionSchemaType;
 
 // --------------------Helpers--------------------------
-const invalidateAll = (queryClient: QueryClient) =>
+const invalidateAll = (userId: string, queryClient: QueryClient) =>
   Promise.all([
-    queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+    queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
     queryClient.invalidateQueries({
-      queryKey: CasualSessionQueryKeys.getManyAll(),
+      queryKey: CasualSessionQueryKeys.getManyAll(userId),
     }),
     queryClient.invalidateQueries({
-      queryKey: CollectionQueryKeys.getManyAll(),
+      queryKey: CollectionQueryKeys.getManyAll(userId),
     }),
   ]);
 
@@ -48,6 +48,7 @@ const rollback = (queryClient: QueryClient, context?: MutationContext) => {
 export const addCasualSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -56,7 +57,7 @@ export const addCasualSessionMutationOptions = (
       await api.post("/casualSession", data);
     },
     onSuccess: async () => {
-      await invalidateAll(queryClient);
+      await invalidateAll(userId, queryClient);
       onSuccess?.();
     },
     onError: (err) => onError(err),
@@ -65,6 +66,7 @@ export const addCasualSessionMutationOptions = (
 export const updateCasualSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -74,7 +76,7 @@ export const updateCasualSessionMutationOptions = (
     },
 
     onMutate: async ({ id, ...data }) => {
-      const key = CasualSessionQueryKeys.getManyAll();
+      const key = CasualSessionQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -123,13 +125,14 @@ export const updateCasualSessionMutationOptions = (
     },
 
     onSettled: async () => {
-      await invalidateAll(queryClient);
+      await invalidateAll(userId, queryClient);
     },
   });
 
 export const deleteCasualSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -139,7 +142,7 @@ export const deleteCasualSessionMutationOptions = (
     },
 
     onMutate: async (id) => {
-      const key = CasualSessionQueryKeys.getManyAll();
+      const key = CasualSessionQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -188,6 +191,6 @@ export const deleteCasualSessionMutationOptions = (
     },
 
     onSettled: async () => {
-      await invalidateAll(queryClient);
+      await invalidateAll(userId, queryClient);
     },
   });
