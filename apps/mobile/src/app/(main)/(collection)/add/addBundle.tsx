@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -48,6 +49,7 @@ import {
 const AddBundle = () => {
   const { igdbId } = useLocalSearchParams<{ igdbId: string }>();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -60,6 +62,7 @@ const AddBundle = () => {
     addCollectionBundleMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Bundle Added");

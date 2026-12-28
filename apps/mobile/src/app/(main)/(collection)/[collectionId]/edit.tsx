@@ -62,6 +62,7 @@ export default function EditCollection() {
       api,
       queryClient,
       collectionId,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Game Updated");

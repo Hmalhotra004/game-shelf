@@ -35,6 +35,7 @@ type DeleteContext = {
 export const addCollectionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -44,13 +45,13 @@ export const addCollectionMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: UserQueryKeys.getCollection(),
+        queryKey: UserQueryKeys.getCollection(userId),
       });
       onSuccess?.();
     },
@@ -60,6 +61,7 @@ export const addCollectionMutationOptions = (
 export const addCollectionBundleMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (err: Error) => void,
   onSuccess: () => void,
 ) =>
@@ -69,13 +71,13 @@ export const addCollectionBundleMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: UserQueryKeys.getCollection(),
+        queryKey: UserQueryKeys.getCollection(userId),
       });
       onSuccess?.();
     },
@@ -86,6 +88,7 @@ export const updateCollectionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
   collectionId: string,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -95,19 +98,19 @@ export const updateCollectionMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getByIdAll(collectionId),
+        queryKey: CollectionQueryKeys.getByIdAll(userId, collectionId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: UserQueryKeys.getCollection(),
+        queryKey: UserQueryKeys.getCollection(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CompletionQueryKeys.getManyAll(),
+        queryKey: CompletionQueryKeys.getManyAll(userId),
       });
       onSuccess?.();
     },
@@ -117,6 +120,7 @@ export const updateCollectionMutationOptions = (
 export const archiveCollectionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -126,7 +130,7 @@ export const archiveCollectionMutationOptions = (
     },
 
     onMutate: async (id) => {
-      const key = CollectionQueryKeys.getManyAll();
+      const key = CollectionQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -171,18 +175,18 @@ export const archiveCollectionMutationOptions = (
 
     onSettled: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
         await queryClient.invalidateQueries({
-          queryKey: UserQueryKeys.getCollection(),
+          queryKey: UserQueryKeys.getCollection(userId),
         }),
         await queryClient.invalidateQueries({
-          queryKey: CompletionQueryKeys.getManyAll(),
+          queryKey: CompletionQueryKeys.getManyAll(userId),
         }),
       ]);
     },
@@ -191,6 +195,7 @@ export const archiveCollectionMutationOptions = (
 export const deleteCollectionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -200,7 +205,7 @@ export const deleteCollectionMutationOptions = (
     },
 
     onMutate: async (id) => {
-      const key = CollectionQueryKeys.getManyAll();
+      const key = CollectionQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -245,18 +250,18 @@ export const deleteCollectionMutationOptions = (
 
     onSettled: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
         await queryClient.invalidateQueries({
-          queryKey: UserQueryKeys.getCollection(),
+          queryKey: UserQueryKeys.getCollection(userId),
         }),
         await queryClient.invalidateQueries({
-          queryKey: CompletionQueryKeys.getManyAll(),
+          queryKey: CompletionQueryKeys.getManyAll(userId),
         }),
       ]);
     },

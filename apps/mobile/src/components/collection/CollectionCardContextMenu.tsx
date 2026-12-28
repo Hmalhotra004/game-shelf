@@ -1,5 +1,6 @@
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError, showToast } from "@/lib/utils";
 import { CollectionGetMany } from "@repo/schemas/types/collection";
@@ -32,6 +33,7 @@ interface Props {
 const CollectionCardContextMenu = ({ children, game }: Props) => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   async function onLongPress() {
     await Haptics.selectionAsync();
@@ -41,6 +43,7 @@ const CollectionCardContextMenu = ({ children, game }: Props) => {
     deleteCollectionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Collection Deleted");
@@ -52,6 +55,7 @@ const CollectionCardContextMenu = ({ children, game }: Props) => {
     archiveCollectionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Collection Archived");

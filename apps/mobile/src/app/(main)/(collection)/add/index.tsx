@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { handleError, showToast } from "@/lib/utils";
@@ -45,6 +46,7 @@ const AddCollection = () => {
   const { igdbId } = useLocalSearchParams<{ igdbId: string }>();
   const [dlcOpen, setDlcOpen] = useState(false);
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -57,6 +59,7 @@ const AddCollection = () => {
     addCollectionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Game Added");

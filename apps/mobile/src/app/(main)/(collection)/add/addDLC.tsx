@@ -57,6 +57,7 @@ const AddDLC = () => {
     addCollectionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "DLC Added");
