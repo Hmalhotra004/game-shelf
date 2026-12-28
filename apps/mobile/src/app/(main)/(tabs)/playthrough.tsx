@@ -6,6 +6,7 @@ import PlaythroughFilters from "@/components/playthrough/PlaythroughFilters";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { PlaythroughGetManyType } from "@repo/schemas/types/playthrough";
 import { useDebounce } from "@repo/utils/hooks/useDebounce";
@@ -23,6 +24,7 @@ const Playthrough = () => {
   const status = usePlaythroughFilterStore((s) => s.status);
   const lists = usePlaythroughFilterStore((s) => s.lists);
   const debouncedSearch = useDebounce(search.trim() || undefined, 400);
+  const userId = useUserId();
 
   const filters = useMemo(
     () => ({
@@ -44,7 +46,7 @@ const Playthrough = () => {
     error,
     isRefetching,
     refetch,
-  } = useInfiniteQuery(PlaythroughGetManyQueryOptions(api, filters));
+  } = useInfiniteQuery(PlaythroughGetManyQueryOptions(api, filters, userId));
 
   const games = useMemo(
     () => data?.pages.flatMap((p) => p.items) ?? [],

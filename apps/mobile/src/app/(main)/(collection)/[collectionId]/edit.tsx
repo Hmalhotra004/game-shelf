@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError, showToast } from "@/lib/utils";
 import { collectionIdParams } from "@/types";
@@ -38,12 +39,13 @@ import {
 
 export default function EditCollection() {
   const { collectionId } = useLocalSearchParams<collectionIdParams>();
+  const userId = useUserId();
 
   const router = useRouter();
   const queryClient = useQueryClient();
 
   const { data, isLoading, isError, error } = useQuery(
-    collectionGetByIdForEditQueryOptions(api, collectionId),
+    collectionGetByIdForEditQueryOptions(api, collectionId, userId),
   );
 
   // const { data: lists, isLoading: isLoadingLists } = useQuery(

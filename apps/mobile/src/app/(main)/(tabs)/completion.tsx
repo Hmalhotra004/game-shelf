@@ -6,6 +6,7 @@ import Loader from "@/components/Loader";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { CompletionGetMany } from "@repo/schemas/types/completion";
 import { useDebounce } from "@repo/utils/hooks/useDebounce";
@@ -23,6 +24,7 @@ const Completion = () => {
   const style = useCompletionFilterStore((s) => s.style);
   const lists = useCompletionFilterStore((s) => s.lists);
   const debouncedSearch = useDebounce(search.trim() || undefined, 400);
+  const userId = useUserId();
 
   const filters = useMemo(
     () => ({
@@ -44,7 +46,7 @@ const Completion = () => {
     error,
     isRefetching,
     refetch,
-  } = useInfiniteQuery(completionGetManyQueryOptions(api, filters));
+  } = useInfiniteQuery(completionGetManyQueryOptions(api, filters, userId));
 
   const completions = useMemo(
     () => data?.pages.flatMap((p) => p.items) ?? [],

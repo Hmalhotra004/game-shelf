@@ -10,24 +10,26 @@ import {
 } from "@repo/schemas/types/playthrough";
 
 export const PlaythroughQueryKeys = {
-  all: ["Playthrough"] as const,
+  all: (userId: string) => ["Playthrough", userId] as const,
 
-  getManyAll: () => [...PlaythroughQueryKeys.all, "getMany"] as const,
+  getManyAll: (userId: string) =>
+    [...PlaythroughQueryKeys.all(userId), "getMany"] as const,
 
-  getMany: (filters: PlaythroughGetManyFilters = {}) =>
-    [...PlaythroughQueryKeys.all, "getMany", filters] as const,
+  getMany: (userId: string, filters: PlaythroughGetManyFilters = {}) =>
+    [...PlaythroughQueryKeys.all(userId), "getMany", filters] as const,
 
-  getById: (id: string, gameType: GameType) =>
-    [...PlaythroughQueryKeys.all, "getById", id, gameType] as const,
+  getById: (id: string, gameType: GameType, userId: string) =>
+    [...PlaythroughQueryKeys.all(userId), "getById", id, gameType] as const,
 };
 
 const DEFAULT_LIMIT = 20;
 export const PlaythroughGetManyQueryOptions = (
   api: AxiosInstance,
   filters: PlaythroughGetManyFilters = {},
+  userId?: string,
 ) =>
   infiniteQueryOptions({
-    queryKey: PlaythroughQueryKeys.getMany(filters),
+    queryKey: PlaythroughQueryKeys.getMany(userId ?? "", filters),
 
     queryFn: async ({ pageParam, signal }) => {
       const { limit = DEFAULT_LIMIT, ...rest } = filters;
@@ -40,7 +42,7 @@ export const PlaythroughGetManyQueryOptions = (
 
       return response.data;
     },
-
+    enabled: !!userId,
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
   });
@@ -50,9 +52,10 @@ export const getByIdPlayQueryOptions = (
   enabled: boolean,
   id: string,
   gameType: GameType,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: PlaythroughQueryKeys.getById(id, gameType),
+    queryKey: PlaythroughQueryKeys.getById(id, gameType, userId ?? ""),
     queryFn: async () => {
       const response = await api.get<PlaythroughGetByIdResponseType>(
         `/playthrough/${id}`,
@@ -63,5 +66,5 @@ export const getByIdPlayQueryOptions = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });

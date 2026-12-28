@@ -5,6 +5,7 @@ import TrophyItem from "@/components/trophies/TrophyItem";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { PlatformType, ProviderType } from "@repo/schemas/types/index";
@@ -39,11 +40,18 @@ export default function Trophies() {
   const isEpic = platform === "PC" && provider === "Epic";
   const label = isPS ? "Trophies" : "Achievements";
 
+  const userId = useUserId();
+
   const psnQuery = useQuery(
-    collectionGetPSNTrophiesQueryOptions(api, collectionId, isPS),
+    collectionGetPSNTrophiesQueryOptions(api, collectionId, isPS, userId),
   );
   const steamQuery = useQuery(
-    collectionGetSteamAchievementsQueryOptions(api, collectionId, isSteam),
+    collectionGetSteamAchievementsQueryOptions(
+      api,
+      collectionId,
+      isSteam,
+      userId,
+    ),
   );
 
   const query = isPS ? psnQuery : steamQuery;
