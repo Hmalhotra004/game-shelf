@@ -30,6 +30,7 @@ type DeleteContext = {
 export const addCompletionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -39,16 +40,16 @@ export const addCompletionMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CompletionQueryKeys.getManyAll(),
+        queryKey: CompletionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: PlaythroughQueryKeys.getManyAll(),
+        queryKey: PlaythroughQueryKeys.getManyAll(userId),
       });
       onSuccess?.();
     },
@@ -59,6 +60,7 @@ export const updateCompletionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
   completionId: string,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -68,13 +70,13 @@ export const updateCompletionMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CompletionQueryKeys.getManyAll(),
+        queryKey: CompletionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       onSuccess?.();
     },
@@ -84,6 +86,7 @@ export const updateCompletionMutationOptions = (
 export const deleteCompletionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -93,7 +96,7 @@ export const deleteCompletionMutationOptions = (
     },
 
     onMutate: async (id) => {
-      const key = CompletionQueryKeys.getManyAll();
+      const key = CompletionQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -147,15 +150,15 @@ export const deleteCompletionMutationOptions = (
 
     onSettled: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
         queryClient.invalidateQueries({
-          queryKey: CompletionQueryKeys.getManyAll(),
+          queryKey: CompletionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: UserQueryKeys.getCollection(),
+          queryKey: UserQueryKeys.getCollection(userId),
         }),
       ]);
     },

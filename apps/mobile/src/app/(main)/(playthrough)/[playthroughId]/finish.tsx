@@ -64,7 +64,9 @@ const FinishPlaythrough = () => {
   );
 
   const addCompletion = useMutation(
-    addCompletionMutationOptions(api, queryClient, (err) => handleError(err)),
+    addCompletionMutationOptions(api, queryClient, userId!, (err) =>
+      handleError(err),
+    ),
   );
 
   const deletePlaythrough = useMutation(

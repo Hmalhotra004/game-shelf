@@ -1,5 +1,6 @@
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError, showToast } from "@/lib/utils";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
@@ -32,6 +33,7 @@ interface Props {
 const CompletionCardContextMenu = ({ children, completion }: Props) => {
   const queryClient = useQueryClient();
   const editSheetRef = useRef<BottomSheetModal>(null);
+  const userId = useUserId();
 
   const title =
     completion.gameType === "DLC" && completion.dlcName
@@ -47,6 +49,7 @@ const CompletionCardContextMenu = ({ children, completion }: Props) => {
       api,
       queryClient,
       completion.id,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Completion Updated");
@@ -58,6 +61,7 @@ const CompletionCardContextMenu = ({ children, completion }: Props) => {
     deleteCompletionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Completion Deleted");

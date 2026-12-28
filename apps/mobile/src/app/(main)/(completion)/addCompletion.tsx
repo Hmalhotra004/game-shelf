@@ -64,6 +64,7 @@ const AddCompletion = () => {
     addCompletionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Completion Added");
