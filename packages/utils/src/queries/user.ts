@@ -7,6 +7,8 @@ import { AxiosInstance } from "axios";
 export const UserQueryKeys = {
   all: (userId: string) => ["User", userId] as const,
 
+  allUserId: (userId: string) => [userId] as const,
+
   getCollection: (userId: string, search?: string) =>
     [...UserQueryKeys.all(userId), "getCollection", search] as const,
 
