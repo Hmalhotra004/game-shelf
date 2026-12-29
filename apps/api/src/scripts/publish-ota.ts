@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { db } from "@/db";
 import { otaUpdate } from "@/db/schema";
 import { logger } from "@/lib/logger";
 import { OtaAsset } from "@/lib/ota";
 import { R2_BUCKET, r2Client } from "@/lib/r2";
-import { ExpoMobileConfigType, MobilePlatformType } from "@/types";
+import { MobilePlatformType } from "@/types";
+import { ExpoExportMetadata, ExpoMobileConfigType } from "@/types/ota";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { execSync } from "child_process";
 import crypto from "crypto";
@@ -50,7 +50,7 @@ async function uploadAsset(
 ): Promise<OtaAsset> {
   const buf = await fs.readFile(localPath);
   const hash = hashFile(buf);
-  const s3Key = `ota-updates/${RUNTIME_VERSION}/${platform}/${releaseId}/${path.basename(localPath)}`;
+  const s3Key = `ota-updates/${platform}/${RUNTIME_VERSION}/${releaseId}/${path.basename(localPath)}`;
 
   const fileExtension = isLaunchAsset ? ".bundle" : ext ? `.${ext}` : "";
   const contentType = isLaunchAsset
@@ -71,7 +71,7 @@ async function uploadAsset(
 
 async function publishPlatform(
   platform: MobilePlatformType,
-  metadata: any,
+  metadata: ExpoExportMetadata,
   releaseId: string,
 ) {
   const expoPlatformKey = platform.toLowerCase();
@@ -131,7 +131,7 @@ async function publishPlatform(
 (async () => {
   const metadata = JSON.parse(
     await fs.readFile(path.join(DIST_DIR, "metadata.json"), "utf-8"),
-  );
+  ) as ExpoExportMetadata;
 
   const androidId = crypto.randomUUID();
   const iosId = crypto.randomUUID();
