@@ -42,7 +42,7 @@ const config: ExpoConfig = {
   },
 
   ios: {
-    buildNumber: "7",
+    buildNumber: "8",
     icon: "./assets/expo.icon",
     backgroundColor: "#ffffff",
     bundleIdentifier: IS_DEV
@@ -54,7 +54,7 @@ const config: ExpoConfig = {
   },
 
   android: {
-    versionCode: 7,
+    versionCode: 8,
     package: IS_DEV ? "com.gameshelf.gameshelf.dev" : "com.gameshelf.gameshelf",
     predictiveBackGestureEnabled: false,
     permissions: ["REQUEST_INSTALL_PACKAGES"],
