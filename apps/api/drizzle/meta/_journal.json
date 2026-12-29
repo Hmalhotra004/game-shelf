@@ -120,6 +120,13 @@
       "when": 1797490619321,
       "tag": "0016_issuer_nullable",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798523667234,
+      "tag": "0017_ota-updates",
+      "breakpoints": true
     }
   ]
 }

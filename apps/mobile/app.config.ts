@@ -32,6 +32,14 @@ const config: ExpoConfig = {
   icon: "./assets/images/icon.png",
   scheme: IS_DEV ? "game-shelf-dev" : "game-shelf",
   userInterfaceStyle: "automatic",
+
+  updates: {
+    url: "https://game-shelf-prod.onrender.com/api/app/updates/manifest",
+    enabled: true,
+    checkAutomatically: "ON_LOAD",
+    fallbackToCacheTimeout: 0,
+  },
+
   ios: {
     buildNumber: "7",
     icon: "./assets/expo.icon",
@@ -43,6 +51,7 @@ const config: ExpoConfig = {
       UIBackgroundModes: [],
     },
   },
+
   android: {
     versionCode: 7,
     package: IS_DEV ? "com.gameshelf.gameshelf.dev" : "com.gameshelf.gameshelf",
@@ -53,11 +62,13 @@ const config: ExpoConfig = {
       backgroundColor: "#080808",
     },
   },
+
   web: {
     output: "static",
     favicon: "./assets/images/favicon.png",
     bundler: "metro",
   },
+
   plugins: [
     "expo-router",
     [
@@ -89,10 +100,12 @@ const config: ExpoConfig = {
     "expo-status-bar",
     "expo-web-browser",
   ],
+
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
   },
+
   extra: {
     eas: {
       projectId: "69795815-8ab8-4f0f-932d-640e92d250df",

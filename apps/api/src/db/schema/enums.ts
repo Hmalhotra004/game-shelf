@@ -2,6 +2,8 @@ import { pgEnum } from "drizzle-orm/pg-core";
 
 export const GameType = pgEnum("game_type", ["Game", "DLC"]);
 export const platform = pgEnum("platform", ["PS", "XBOX", "PC"]);
+export const mobilePlatform = pgEnum("mobile_platform", ["ANDROID", "IOS"]);
+
 export const PSVersion = pgEnum("ps_version", [
   "PS5",
   "PS4",

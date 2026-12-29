@@ -68,6 +68,10 @@ IGDB is used for game metadata/search, PSN for PlayStation account/game informat
 
 Refactoring architecture is not the default. Changes should fit the existing design unless the user explicitly asks for architectural improvement.
 
+## Decision 016 — OTA asset storage
+
+OTA update assets are stored in Cloudflare R2, accessed through its S3-compatible API.
+
 ## Recording future decisions
 
 When the user explicitly makes a new architectural decision, add it here.
