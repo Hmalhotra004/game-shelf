@@ -4,7 +4,6 @@ import { logger } from "@/lib/logger";
 import { OtaAsset } from "@/lib/ota";
 import { R2_BUCKET, r2Client } from "@/lib/r2";
 import { MobilePlatformType } from "@/types";
-import { ExpoExportMetadata, ExpoMobileConfigType } from "@/types/ota";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { execSync } from "child_process";
 import crypto from "crypto";
@@ -12,6 +11,12 @@ import { and, eq } from "drizzle-orm";
 import fs from "fs/promises";
 import mime from "mime";
 import path from "path";
+
+import {
+  ExpoExportMetadata,
+  ExpoMobileConfigType,
+  OtaPlatform,
+} from "@/types/ota";
 
 const DIST_DIR = process.env.OTA_APP_DIR
   ? path.join(process.env.OTA_APP_DIR, "dist")
@@ -74,7 +79,7 @@ async function publishPlatform(
   metadata: ExpoExportMetadata,
   releaseId: string,
 ) {
-  const expoPlatformKey = platform.toLowerCase();
+  const expoPlatformKey = platform.toLowerCase() as OtaPlatform;
   const platformMeta = metadata.fileMetadata[expoPlatformKey];
 
   if (!platformMeta) {
