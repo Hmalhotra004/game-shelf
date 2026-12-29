@@ -171,7 +171,7 @@ export enum IGDBGameField {
   Remakes = "remakes.*",
   Remasters = "remasters.*",
   Forks = "forks.*",
-  Bundles = "bundles.*",
+  // Bundles = "bundles.*",
 
   // Multiplayer data
   MultiplayerModes = "multiplayer_modes.*",

@@ -15,8 +15,8 @@ export {};
 declare global {
   namespace Express {
     export interface Request {
-      cleanBody: any;
-      cleanQuery: any;
+      cleanBody: unknown;
+      cleanQuery: unknown;
 
       user: {
         id: string;

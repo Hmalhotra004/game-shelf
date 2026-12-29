@@ -77,6 +77,7 @@ export async function sendEmail(
       }
       throw new Error(
         `Gmail send failed: ${err.response?.status} ${JSON.stringify(err.response?.data ?? err.message)}`,
+        { cause: err },
       );
     }
     throw err;

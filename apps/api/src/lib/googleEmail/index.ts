@@ -17,7 +17,10 @@ let inFlight: Promise<string> | null = null;
 
 export async function fetchNewAccessToken(): Promise<string> {
   try {
-    const { data } = await axios.post(
+    const { data } = await axios.post<{
+      expires_in: string;
+      access_token: string;
+    }>(
       "https://oauth2.googleapis.com/token",
       new URLSearchParams({
         client_id: process.env.GOOGLE_CLIENT_ID!,
@@ -35,11 +38,12 @@ export async function fetchNewAccessToken(): Promise<string> {
       // Redis down: still return the token, just don't cache it
     }
 
-    return data.access_token as string;
+    return data.access_token;
   } catch (err) {
     if (axios.isAxiosError(err)) {
       throw new Error(
         `Google token refresh failed: ${JSON.stringify(err.response?.data ?? err.message)}`,
+        { cause: err },
       );
     }
     throw err;

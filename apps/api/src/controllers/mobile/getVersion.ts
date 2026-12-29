@@ -1,7 +1,7 @@
 import { GenericErrorMessage } from "@/constants";
 import { Request, Response } from "express";
 
-export const getAppVersion = async (req: Request, res: Response) => {
+export const getAppVersion = (req: Request, res: Response) => {
   try {
     const LATEST_VERSION = process.env.LATEST_VERSION!;
     const MIN_VERSION = process.env.MIN_VERSION!;

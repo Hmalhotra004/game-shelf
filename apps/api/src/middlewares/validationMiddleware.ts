@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 
-export function validateData(schema: z.ZodObject<any, any>) {
+export function validateData(schema: z.ZodObject) {
   return (req: Request, res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.body);
 
@@ -18,7 +18,7 @@ export function validateData(schema: z.ZodObject<any, any>) {
   };
 }
 
-export function validateQueryParams(schema: z.ZodObject<any, any>) {
+export function validateQueryParams(schema: z.ZodObject) {
   return (req: Request, res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.query);
 

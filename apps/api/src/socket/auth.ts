@@ -1,4 +1,5 @@
 import { auth } from "@/lib/auth";
+import { logger } from "@/lib/logger";
 import { fromNodeHeaders } from "better-auth/node";
 import type { Socket } from "socket.io";
 
@@ -29,6 +30,7 @@ export const socketAuthMiddleware = async (
 
     next();
   } catch (err) {
+    logger.error({ err }, "SOCKET_AUTH_MIDDLEWARE_ERROR");
     next(new Error("Unauthorized"));
   }
 };
