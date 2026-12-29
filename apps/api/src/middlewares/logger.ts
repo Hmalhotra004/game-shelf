@@ -15,11 +15,11 @@ export const requestLogger = pinoHttp({
     return id;
   },
 
-  customSuccessMessage(req, res) {
+  customSuccessMessage(req) {
     return `${req.method} ${req.url} completed`;
   },
 
-  customErrorMessage(req, res, error) {
+  customErrorMessage(req) {
     return `${req.method} ${req.url} failed`;
   },
 

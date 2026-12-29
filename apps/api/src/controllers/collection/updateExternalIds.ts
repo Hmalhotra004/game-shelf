@@ -1,13 +1,12 @@
 import { GenericErrorMessage } from "@/constants";
-import { ExternalIdsSchemaType } from "@repo/schemas/schemas/collection";
 import type { Request, Response } from "express";
 
 export const updateExternalIds = (req: Request, res: Response) => {
   try {
-    const userId = req.user.id;
-    const collectionId = req.collection.id;
-    const { npCommunicationId, steamAppId } =
-      req.cleanBody as ExternalIdsSchemaType;
+    // const userId = req.user.id;
+    // const collectionId = req.collection.id;
+    // const { npCommunicationId, steamAppId } =
+    //   req.cleanBody as ExternalIdsSchemaType;
 
     // await db
     //   .update(collection)

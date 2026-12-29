@@ -1,10 +1,7 @@
+import { logger } from "@/lib/logger";
 import type { NextFunction, Request, Response } from "express";
 
-export async function verifyPSN(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export function verifyPSN(req: Request, res: Response, next: NextFunction) {
   try {
     if (!req.user) {
       return res.status(401).json({ error: "Unauthorized" });
@@ -16,16 +13,12 @@ export async function verifyPSN(
 
     next();
   } catch (err) {
-    console.error("VerifyPSN middleware error:", err);
+    logger.error({ err }, "VERIFY_PSN_MIDDLEWARE_ERROR");
     res.status(500).json({ error: "Internal server error" });
   }
 }
 
-export async function verifySteamId(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export function verifySteamId(req: Request, res: Response, next: NextFunction) {
   try {
     if (!req.user) {
       return res.status(401).json({ error: "Unauthorized" });
@@ -37,7 +30,7 @@ export async function verifySteamId(
 
     next();
   } catch (err) {
-    console.error("VerifySteam middleware error:", err);
+    logger.error({ err }, "VERIFY_STEAM_MIDDLEWARE_ERROR");
     res.status(500).json({ error: "Internal server error" });
   }
 }
