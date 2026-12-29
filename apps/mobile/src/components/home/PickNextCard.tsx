@@ -1,6 +1,7 @@
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { handleError } from "@/lib/utils";
@@ -31,23 +32,25 @@ const PickNextCard = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const [mode, setMode] = useState<PickNextModeType>("oldest");
   const [exclude, setExclude] = useState<string | undefined>();
 
   const { data, isLoading, isError, isFetching, refetch, error } = useQuery(
-    getPickNextQueryOptions(api, exclude),
+    getPickNextQueryOptions(api, userId, exclude),
   );
 
   const startPlaythrough = useMutation(
     startPlaythroughMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         // the started game is no longer a valid suggestion
         queryClient.invalidateQueries({
-          queryKey: StatsQueryKeys.homePickNextAll(),
+          queryKey: StatsQueryKeys.homePickNextAll(userId!),
         });
         router.navigate({ pathname: "/(main)/(tabs)/playthrough" });
       },

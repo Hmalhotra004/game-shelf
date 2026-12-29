@@ -1,4 +1,5 @@
 import SelectableListSheetCard from "@/components/SelectableListSheetCard";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { GameType } from "@repo/schemas/types/index";
@@ -34,8 +35,10 @@ const AddCompletionSheet = ({ sheetRef }: Props) => {
 
   const router = useRouter();
 
+  const userId = useUserId();
+
   const { data, isLoading, isError, error } = useQuery(
-    userGetCollectionQueryOptions(api, isOpen),
+    userGetCollectionQueryOptions(api, isOpen, userId),
   );
 
   const getItems = useCallback(

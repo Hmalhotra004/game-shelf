@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -56,16 +57,20 @@ const FinishPlaythrough = () => {
   const [deleteAfter, setDeleteAfter] = useState(false);
   const initialized = useRef(false);
 
+  const userId = useUserId();
+
   const { data, isLoading, isError, refetch } = useQuery(
-    getByIdPlayQueryOptions(api, true, playthroughId, gameType),
+    getByIdPlayQueryOptions(api, true, playthroughId, gameType, userId),
   );
 
   const addCompletion = useMutation(
-    addCompletionMutationOptions(api, queryClient, (err) => handleError(err)),
+    addCompletionMutationOptions(api, queryClient, userId!, (err) =>
+      handleError(err),
+    ),
   );
 
   const deletePlaythrough = useMutation(
-    deletePlaythroughMutationOptions(api, queryClient, (err) =>
+    deletePlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );

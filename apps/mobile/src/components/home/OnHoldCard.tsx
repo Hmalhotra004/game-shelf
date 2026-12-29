@@ -1,6 +1,7 @@
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { handleError } from "@/lib/utils";
 import { HomeOnHoldItem } from "@repo/schemas/types/homeStats";
@@ -25,21 +26,22 @@ import {
 const OnHoldCard = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const { data, isLoading, isError, refetch, error } = useQuery(
-    getHomeOnHoldQueryOptions(api),
+    getHomeOnHoldQueryOptions(api, userId),
   );
 
   // a playthrough that is On Hold goes back to Active
   const resumePlaythrough = useMutation(
-    updatePlaythroughMutationOptions(api, queryClient, (err) =>
+    updatePlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );
 
   // a game/DLC that is On Hold has no playthrough to resume, so start one
   const startPlaythrough = useMutation(
-    startPlaythroughMutationOptions(api, queryClient, (err) =>
+    startPlaythroughMutationOptions(api, queryClient, userId!, (err) =>
       handleError(err),
     ),
   );

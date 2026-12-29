@@ -1,5 +1,6 @@
 import { ErrorState } from "@/components/ErrorState";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { HOME_ACTIVITY_KIND_LABEL } from "@repo/utils/lib/stats";
 import { getHomeActivityQueryOptions } from "@repo/utils/queries/stats";
@@ -14,8 +15,10 @@ import {
 } from "./HomeSection";
 
 const RecentActivityCard = () => {
+  const userId = useUserId();
+
   const { data, isLoading, isError, refetch, error } = useQuery(
-    getHomeActivityQueryOptions(api),
+    getHomeActivityQueryOptions(api, userId),
   );
 
   // const router = useRouter();

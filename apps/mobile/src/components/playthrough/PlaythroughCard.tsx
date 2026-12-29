@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { THEME } from "@/lib/theme";
 import { cn, handleError, showToast } from "@/lib/utils";
@@ -78,6 +79,7 @@ const PlaythroughCard = ({ play }: Props) => {
   const theme = useThemeStore((s) => s.theme);
   const router = useRouter();
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const notesSheetRef = useRef<BottomSheetModal>(null);
   const addTimeSheetRef = useRef<BottomSheetModal>(null);
@@ -122,6 +124,7 @@ const PlaythroughCard = ({ play }: Props) => {
     addPlaythroughSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Session Added");
@@ -133,6 +136,7 @@ const PlaythroughCard = ({ play }: Props) => {
     updatePlaythroughMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => showToast("success", "Updated"),
     ),
@@ -142,6 +146,7 @@ const PlaythroughCard = ({ play }: Props) => {
     updatePlaythroughSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Session Updated");
@@ -153,6 +158,7 @@ const PlaythroughCard = ({ play }: Props) => {
     deletePlaythroughMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => showToast("success", "Deleted"),
     ),
@@ -162,6 +168,7 @@ const PlaythroughCard = ({ play }: Props) => {
     deletePlaythroughSessionMutationOptions(
       api,
       queryClient,
+      userId!,
       (err) => handleError(err),
       () => {
         showToast("success", "Deleted");

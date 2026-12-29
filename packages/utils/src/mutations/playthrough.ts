@@ -54,6 +54,7 @@ type DeleteSessionVariables = {
 export const startPlaythroughMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -63,13 +64,13 @@ export const startPlaythroughMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: PlaythroughQueryKeys.getManyAll(),
+        queryKey: PlaythroughQueryKeys.getManyAll(userId),
       });
       onSuccess?.();
     },
@@ -79,6 +80,7 @@ export const startPlaythroughMutationOptions = (
 export const updatePlaythroughMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -88,7 +90,7 @@ export const updatePlaythroughMutationOptions = (
     },
 
     onMutate: async ({ id, status, notes }) => {
-      const key = PlaythroughQueryKeys.getManyAll();
+      const key = PlaythroughQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -129,12 +131,12 @@ export const updatePlaythroughMutationOptions = (
 
     onSettled: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
       ]);
     },
@@ -143,6 +145,7 @@ export const updatePlaythroughMutationOptions = (
 export const deletePlaythroughMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -152,7 +155,7 @@ export const deletePlaythroughMutationOptions = (
     },
 
     onMutate: async (id) => {
-      const key = PlaythroughQueryKeys.getManyAll();
+      const key = PlaythroughQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -197,12 +200,12 @@ export const deletePlaythroughMutationOptions = (
 
     onSettled: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all() }),
+        queryClient.invalidateQueries({ queryKey: StatsQueryKeys.all(userId) }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
       ]);
     },
@@ -212,6 +215,7 @@ export const deletePlaythroughMutationOptions = (
 export const addPlaythroughSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -224,13 +228,13 @@ export const addPlaythroughSessionMutationOptions = (
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: StatsQueryKeys.all(),
+        queryKey: StatsQueryKeys.all(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: CollectionQueryKeys.getManyAll(),
+        queryKey: CollectionQueryKeys.getManyAll(userId),
       });
       await queryClient.invalidateQueries({
-        queryKey: PlaythroughQueryKeys.getManyAll(),
+        queryKey: PlaythroughQueryKeys.getManyAll(userId),
       });
       onSuccess?.();
     },
@@ -240,6 +244,7 @@ export const addPlaythroughSessionMutationOptions = (
 export const updatePlaythroughSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -249,7 +254,7 @@ export const updatePlaythroughSessionMutationOptions = (
     },
 
     onMutate: async ({ id, sessionId, playDate, secondsPlayed }) => {
-      const key = PlaythroughQueryKeys.getManyAll();
+      const key = PlaythroughQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -312,13 +317,13 @@ export const updatePlaythroughSessionMutationOptions = (
     onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
-          queryKey: StatsQueryKeys.all(),
+          queryKey: StatsQueryKeys.all(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
       ]);
     },
@@ -327,6 +332,7 @@ export const updatePlaythroughSessionMutationOptions = (
 export const deletePlaythroughSessionMutationOptions = (
   api: AxiosInstance,
   queryClient: QueryClient,
+  userId: string,
   onError: (error: Error) => void,
   onSuccess?: () => void,
 ) =>
@@ -336,7 +342,7 @@ export const deletePlaythroughSessionMutationOptions = (
     },
 
     onMutate: async ({ id, sessionId }) => {
-      const key = PlaythroughQueryKeys.getManyAll();
+      const key = PlaythroughQueryKeys.getManyAll(userId);
 
       await queryClient.cancelQueries({ queryKey: key });
 
@@ -396,13 +402,13 @@ export const deletePlaythroughSessionMutationOptions = (
     onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
-          queryKey: StatsQueryKeys.all(),
+          queryKey: StatsQueryKeys.all(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: CollectionQueryKeys.getManyAll(),
+          queryKey: CollectionQueryKeys.getManyAll(userId),
         }),
         queryClient.invalidateQueries({
-          queryKey: PlaythroughQueryKeys.getManyAll(),
+          queryKey: PlaythroughQueryKeys.getManyAll(userId),
         }),
       ]);
     },

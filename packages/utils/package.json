@@ -11,7 +11,7 @@
     "./mutations/*": "./src/mutations/*.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit"
@@ -20,16 +20,21 @@
     "@repo/schemas": "workspace:*",
     "@tanstack/react-query": "latest",
     "axios": "^1.19.0",
+    "better-auth": "1.7.30",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.0",
-    "prettier": "^3.10.1"
+    "eslint": "^10.17.0",
+    "globals": "^17.11.0",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.68.0"
   }
 }

@@ -5,6 +5,7 @@ import OverviewTitles from "@/components/home/OverviewTitles";
 import PickNextCard from "@/components/home/PickNextCard";
 import WeeklyPlaytimeChart from "@/components/home/WeeklyPlayTimeChart";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
+import { useUserId } from "@/hooks/useUserId";
 import { useSplashStore } from "@/store/useSplashStore";
 import { StatsQueryKeys } from "@repo/utils/queries/stats";
 import { useQueryClient } from "@tanstack/react-query";
@@ -14,6 +15,7 @@ import { RefreshControl, ScrollView, View } from "react-native";
 const HomePage = () => {
   const [refreshing, setRefreshing] = useState(false);
   const queryClient = useQueryClient();
+  const userId = useUserId();
 
   const hideSplash = useSplashStore((s) => s.hide);
 
@@ -21,12 +23,12 @@ const HomePage = () => {
     setRefreshing(true);
     try {
       await queryClient.refetchQueries({
-        queryKey: StatsQueryKeys.homeStats(),
+        queryKey: StatsQueryKeys.homeStats(userId!),
       });
     } finally {
       setRefreshing(false);
     }
-  }, [queryClient]);
+  }, [queryClient, userId]);
 
   return (
     <View

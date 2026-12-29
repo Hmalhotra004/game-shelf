@@ -4,6 +4,7 @@ import SearchBar from "@/components/SearchBar";
 import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/authClient";
 import { refreshSession } from "@/lib/refreshSession";
@@ -34,6 +35,7 @@ const Playstation = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
+  const userId = useUserId();
 
   const { data: session } = authClient.useSession();
 
@@ -42,7 +44,12 @@ const Playstation = () => {
   const canSearch = debouncedSearch.length >= MIN_QUERY_LENGTH;
 
   const { data, isFetching, isError } = useQuery(
-    searchPSNByUsernameQueryOptions(api, canSearch, debouncedSearch),
+    searchPSNByUsernameQueryOptions(
+      api,
+      canSearch,
+      debouncedSearch,
+      session?.user.id,
+    ),
   );
 
   const form = useForm<LinkPSNAccountSchemaType>({
@@ -62,7 +69,9 @@ const Playstation = () => {
   });
 
   const link = useMutation(
-    linkPSNAccountMutationOptions(api, queryClient, (err) => handleError(err)),
+    linkPSNAccountMutationOptions(api, queryClient, userId!, (err) =>
+      handleError(err),
+    ),
   );
 
   const linkedPsnId = (

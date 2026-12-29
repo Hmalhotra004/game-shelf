@@ -58,6 +58,7 @@ export const SCREENS: Partial<Record<AppRoute, ScreenMeta>> = {
   "/lists": { title: "Lists", showAvatar: false },
   "/wishlist": { title: "Wishlist", showAvatar: false },
   "/accounts": { title: "Accounts", showAvatar: false },
+  "/switch-account": { title: "Switch Account", showAvatar: false },
   "/stats": { title: "Stats", showAvatar: false },
   "/settings": { title: "Settings", showAvatar: false },
   "/about": { title: "About", showAvatar: false },

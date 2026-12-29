@@ -10,35 +10,34 @@ import {
 } from "@repo/schemas/types/collection";
 
 export const CollectionQueryKeys = {
-  all: ["Collection"] as const,
+  all: (userId: string) => ["Collection", userId] as const,
 
-  getManyAll: () => [...CollectionQueryKeys.all, "getMany"] as const,
+  getManyAll: (userId: string) =>
+    [...CollectionQueryKeys.all(userId), "getMany"] as const,
 
-  getMany: (filters: CollectionGetManyFilters = {}) =>
-    [...CollectionQueryKeys.all, "getMany", filters] as const,
+  getMany: (userId: string, filters: CollectionGetManyFilters = {}) =>
+    [...CollectionQueryKeys.all(userId), "getMany", filters] as const,
 
-  getByIdAll: (id: string) =>
-    [...CollectionQueryKeys.all, "getById", id] as const,
-  getById: (id: string, edit: boolean = false) =>
-    [...CollectionQueryKeys.all, "getById", id, edit] as const,
+  getByIdAll: (userId: string, id: string) =>
+    [...CollectionQueryKeys.all(userId), "getById", id] as const,
+  getById: (userId: string, id: string, edit: boolean = false) =>
+    [...CollectionQueryKeys.all(userId), "getById", id, edit] as const,
 
-  getSteamAchievements: (id: string) =>
-    [...CollectionQueryKeys.all, "getSteamAchievements", id] as const,
+  getSteamAchievements: (userId: string, id: string) =>
+    [...CollectionQueryKeys.all(userId), "getSteamAchievements", id] as const,
 
-  getPSNTrophies: (id: string) =>
-    [...CollectionQueryKeys.all, "getPSNTrophies", id] as const,
-
-  linkSteamGrid: (name: string) =>
-    [...CollectionQueryKeys.all, "linkSteamGrid", name] as const,
+  getPSNTrophies: (userId: string, id: string) =>
+    [...CollectionQueryKeys.all(userId), "getPSNTrophies", id] as const,
 };
 
 const DEFAULT_LIMIT = 20;
 export const collectionGetManyQueryOptions = (
   api: AxiosInstance,
   filters: CollectionGetManyFilters = {},
+  userId?: string,
 ) =>
   infiniteQueryOptions({
-    queryKey: CollectionQueryKeys.getMany(filters),
+    queryKey: CollectionQueryKeys.getMany(userId ?? "", filters),
 
     queryFn: async ({ pageParam, signal }) => {
       const { limit = DEFAULT_LIMIT, ...rest } = filters;
@@ -52,26 +51,34 @@ export const collectionGetManyQueryOptions = (
       return response.data;
     },
 
+    enabled: !!userId,
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
   });
 
-export const collectionGetByIdQueryOptions = (api: AxiosInstance, id: string) =>
+export const collectionGetByIdQueryOptions = (
+  api: AxiosInstance,
+  id: string,
+  userId?: string,
+) =>
   queryOptions({
-    queryKey: CollectionQueryKeys.getById(id, false),
+    queryKey: CollectionQueryKeys.getById(userId ?? "", id, false),
     queryFn: async () => {
       const response = await api.get<CollectionGetById>(`/collection/${id}`);
 
       return response.data;
     },
+
+    enabled: !!userId,
   });
 
 export const collectionGetByIdForEditQueryOptions = (
   api: AxiosInstance,
   id: string,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: CollectionQueryKeys.getById(id, true),
+    queryKey: CollectionQueryKeys.getById(userId ?? "", id, true),
     queryFn: async () => {
       const response = await api.get<CollectionGetByIdForEdit>(
         `/collection/${id}/edit`,
@@ -79,15 +86,17 @@ export const collectionGetByIdForEditQueryOptions = (
 
       return response.data;
     },
+    enabled: !!userId,
   });
 
 export const collectionGetSteamAchievementsQueryOptions = (
   api: AxiosInstance,
   id: string,
   enabled: boolean,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: CollectionQueryKeys.getSteamAchievements(id),
+    queryKey: CollectionQueryKeys.getSteamAchievements(userId ?? "", id),
     queryFn: async () => {
       const response = await api.get<TrophiesResponse[]>(
         `/collection/${id}/steam/achievements`,
@@ -95,16 +104,17 @@ export const collectionGetSteamAchievementsQueryOptions = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });
 
 export const collectionGetPSNTrophiesQueryOptions = (
   api: AxiosInstance,
   id: string,
   enabled: boolean,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: CollectionQueryKeys.getPSNTrophies(id),
+    queryKey: CollectionQueryKeys.getPSNTrophies(userId ?? "", id),
     queryFn: async () => {
       const response = await api.get<TrophiesResponse[]>(
         `/collection/${id}/psn/trophies`,
@@ -112,5 +122,5 @@ export const collectionGetPSNTrophiesQueryOptions = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });

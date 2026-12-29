@@ -1,4 +1,16 @@
-import { config } from "@repo/eslint-config/base";
+import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
-/** @type {import("eslint").Linter.Config} */
-export default config;
+export default defineConfig([
+  globalIgnores(["dist/**", "node_modules/**", ".turbo/**"]),
+  js.configs.recommended,
+  tseslint.configs.recommended,
+  {
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
+]);

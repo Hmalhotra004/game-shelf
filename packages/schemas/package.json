@@ -9,26 +9,27 @@
     "./types/*": "./src/types/*.ts"
   },
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit",
+    "lint": "eslint",
     "build": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
+    "@eslint/js": "^10.0.1",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^26.2.0",
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
-    "eslint": "^10.9.0",
+    "eslint": "^10.9.1",
+    "globals": "^17.11.0",
     "prettier": "^3.10.1",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   }
 }

@@ -37,6 +37,9 @@ jobs:
       - name: Schemas format check
         run: pnpm --filter ./packages/schemas run format:check
 
+      - name: Schemas lint
+        run: pnpm --filter ./packages/schemas run lint
+
       - name: Schemas typecheck
         run: pnpm --filter ./packages/schemas exec tsc --noEmit
 
@@ -45,6 +48,9 @@ jobs:
 
       - name: Utils format check
         run: pnpm --filter ./packages/utils run format:check
+
+      - name: Utils lint
+        run: pnpm --filter ./packages/utils run lint
 
       - name: Utils typecheck
         run: pnpm --filter ./packages/utils exec tsc --noEmit

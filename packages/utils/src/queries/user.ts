@@ -5,22 +5,28 @@ import { queryOptions } from "@tanstack/react-query";
 import { AxiosInstance } from "axios";
 
 export const UserQueryKeys = {
-  all: ["User"] as const,
+  all: (userId: string) => ["User", userId] as const,
 
-  getCollection: (search?: string) =>
-    [...UserQueryKeys.all, "getCollection", search] as const,
+  allUserId: (userId: string) => [userId] as const,
 
-  getGameInfo: (id: string, gameType: GameType) =>
-    [...UserQueryKeys.all, "getGameInfo", id, gameType] as const,
+  getCollection: (userId: string, search?: string) =>
+    [...UserQueryKeys.all(userId), "getCollection", search] as const,
+
+  getGameInfo: (userId: string, id: string, gameType: GameType) =>
+    [...UserQueryKeys.all(userId), "getGameInfo", id, gameType] as const,
+
+  getCurrentSessions: (userId: string) =>
+    [...UserQueryKeys.all(userId), "getCurrentSessions"] as const,
 };
 
 export const userGetCollectionQueryOptions = (
   api: AxiosInstance,
   enabled: boolean,
+  userId?: string,
   search?: string,
 ) =>
   queryOptions({
-    queryKey: UserQueryKeys.getCollection(search),
+    queryKey: UserQueryKeys.getCollection(userId ?? "", search),
     queryFn: async () => {
       const response = await api.get<GetGamesType>(`/user/getGames`, {
         params: { query: search },
@@ -28,7 +34,7 @@ export const userGetCollectionQueryOptions = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
   });
 
 export const getGameBasicInfo = (
@@ -36,9 +42,10 @@ export const getGameBasicInfo = (
   enabled: boolean,
   id: string,
   gameType: GameType,
+  userId?: string,
 ) =>
   queryOptions({
-    queryKey: UserQueryKeys.getGameInfo(id, gameType),
+    queryKey: UserQueryKeys.getGameInfo(userId ?? "", id, gameType),
     queryFn: async () => {
       const response = await api.get<GetGameBasicInfoType>(
         `/user/getGameBasicInfo`,
@@ -49,5 +56,27 @@ export const getGameBasicInfo = (
 
       return response.data;
     },
-    enabled,
+    enabled: enabled && !!userId,
+  });
+
+type MultiSessionClient<T> = {
+  multiSession: {
+    listDeviceSessions: () => Promise<{ data: T | null; error: unknown }>;
+  };
+};
+
+export const getCurrentSessionsQueryOptions = <T>(
+  authClient: MultiSessionClient<T>,
+  userId?: string,
+) =>
+  queryOptions({
+    queryKey: UserQueryKeys.getCurrentSessions(userId ?? ""),
+    queryFn: async () => {
+      const response = await authClient.multiSession.listDeviceSessions();
+
+      return response.data;
+    },
+    enabled: !!userId,
+    staleTime: 0,
+    gcTime: 0,
   });

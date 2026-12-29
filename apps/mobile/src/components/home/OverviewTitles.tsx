@@ -1,6 +1,7 @@
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { getOverviewStatsQueryOptions } from "@repo/utils/queries/stats";
@@ -22,8 +23,10 @@ const cardWrapperClass = (index: number): string =>
   cn("mb-3", index % 2 === 0 ? "pr-1.5" : "pl-1.5");
 
 const OverviewTitles = () => {
+  const userId = useUserId();
+
   const { data, isLoading, isError, error, refetch } = useQuery(
-    getOverviewStatsQueryOptions(api),
+    getOverviewStatsQueryOptions(api, userId),
   );
 
   if (isLoading) {

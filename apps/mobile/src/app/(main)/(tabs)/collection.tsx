@@ -6,6 +6,7 @@ import Loader from "@/components/Loader";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";
+import { useUserId } from "@/hooks/useUserId";
 import { api } from "@/lib/api";
 import { CollectionGetMany } from "@repo/schemas/types/collection";
 import { useDebounce } from "@repo/utils/hooks/useDebounce";
@@ -22,6 +23,7 @@ const Collection = () => {
   const status = useCollectionFilterStore((s) => s.status);
   const lists = useCollectionFilterStore((s) => s.lists);
   const debouncedSearch = useDebounce(search.trim() || undefined, 400);
+  const userId = useUserId();
 
   const filters = useMemo(
     () => ({
@@ -43,7 +45,7 @@ const Collection = () => {
     error,
     isRefetching,
     refetch,
-  } = useInfiniteQuery(collectionGetManyQueryOptions(api, filters));
+  } = useInfiniteQuery(collectionGetManyQueryOptions(api, filters, userId));
 
   const games = useMemo(
     () => data?.pages.flatMap((p) => p.items) ?? [],
