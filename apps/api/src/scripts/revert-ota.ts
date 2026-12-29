@@ -1,7 +1,8 @@
 import { db } from "@/db";
 import { otaUpdate } from "@/db/schema";
 import { logger } from "@/lib/logger";
-import { ExpoMobileConfigType, MobilePlatformType } from "@/types";
+import { MobilePlatformType } from "@/types";
+import { ExpoMobileConfigType } from "@/types/ota";
 import { execSync } from "child_process";
 import { and, desc, eq } from "drizzle-orm";
 
