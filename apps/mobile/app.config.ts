@@ -32,9 +32,10 @@ const config: ExpoConfig = {
   icon: "./assets/images/icon.png",
   scheme: IS_DEV ? "game-shelf-dev" : "game-shelf",
   userInterfaceStyle: "automatic",
+  runtimeVersion: { policy: "appVersion" },
 
   updates: {
-    url: "https://game-shelf-prod.onrender.com/api/app/updates/manifest",
+    url: "https://game-shelf-prod.onrender.com/api/mobile/updates/manifest",
     enabled: true,
     checkAutomatically: "ON_LOAD",
     fallbackToCacheTimeout: 0,

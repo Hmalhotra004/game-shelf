@@ -11,7 +11,7 @@ export type OtaAsset = {
 };
 
 export function assetUrl(req: Request, s3Key: string) {
-  return `${PROD_URL}/api/app/updates/asset?key=${encodeURIComponent(s3Key)}`;
+  return `${PROD_URL}/api/mobile/updates/asset?key=${encodeURIComponent(s3Key)}`;
 }
 
 export function sendMultipart(
