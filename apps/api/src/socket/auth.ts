@@ -1,10 +1,10 @@
 import { auth } from "@/lib/auth";
 import { logger } from "@/lib/logger";
 import { fromNodeHeaders } from "better-auth/node";
-import type { Socket } from "socket.io";
+import { TypedSocket } from ".";
 
 export const socketAuthMiddleware = async (
-  socket: Socket,
+  socket: TypedSocket,
   next: (err?: Error) => void,
 ) => {
   try {

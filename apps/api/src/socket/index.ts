@@ -13,23 +13,37 @@ import {
 export interface SocketData {
   user: {
     id: string;
-    steamId: string | null;
-    PSNAccountId: string | null;
-    PSNAccountUserName: string | null;
+    steamId: string | null | undefined;
+    PSNAccountId: string | null | undefined;
+    // PSNAccountUserName: string | null | undefined;
   };
 }
+
+type InterServerEvents = Record<string, never>;
 
 export type TypedSocket = BaseSocket<
   ClientToServerEvents,
   ServerToClientEvents,
-  {},
+  InterServerEvents,
   SocketData
 >;
 
-let io: Server<ClientToServerEvents, ServerToClientEvents>;
+type TypedServer = Server<
+  ClientToServerEvents,
+  ServerToClientEvents,
+  InterServerEvents,
+  SocketData
+>;
 
-export const initSocket = (server: HttpServer) => {
-  io = new Server<ClientToServerEvents, ServerToClientEvents>(server, {
+let io: TypedServer;
+
+export const initSocket = (server: HttpServer): TypedServer => {
+  io = new Server<
+    ClientToServerEvents,
+    ServerToClientEvents,
+    InterServerEvents,
+    SocketData
+  >(server, {
     cors: {
       origin: ORIGINS,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
@@ -37,13 +51,15 @@ export const initSocket = (server: HttpServer) => {
     },
   });
 
-  io.use(socketAuthMiddleware);
+  io.use((socket, next) => {
+    socketAuthMiddleware(socket, next).catch(next);
+  });
   io.on("connection", (socket) => handleConnection(socket));
 
   return io;
 };
 
-export const getIO = (): Server<ClientToServerEvents, ServerToClientEvents> => {
+export const getIO = (): TypedServer => {
   if (!io) {
     throw new Error("Socket.io not initialized");
   }
