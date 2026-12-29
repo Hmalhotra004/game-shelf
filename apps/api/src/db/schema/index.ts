@@ -6,3 +6,4 @@ export * from "./playthrough";
 export * from "./casualSession";
 export * from "./completion";
 export * from "./list";
+export * from "./ota";

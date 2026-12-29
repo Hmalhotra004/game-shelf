@@ -10,4 +10,6 @@ export const ORIGINS = [
 
 export const GenericErrorMessage = "Something Went Wrong!";
 
+export const PROD_URL = "https://game-shelf-prod.onrender.com";
+
 export const STEAM_URL_REGEX = /^https:\/\/store\.steampowered\.com\/app\/\d+/;
