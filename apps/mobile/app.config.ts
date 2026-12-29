@@ -3,6 +3,27 @@ import pkg from "./package.json";
 
 const IS_DEV = process.env.APP_VARIANT === "development";
 
+const OUTFIT_WEIGHTS = [
+  [100, "Thin"],
+  [200, "ExtraLight"],
+  [300, "Light"],
+  [400, "Regular"],
+  [500, "Medium"],
+  [600, "SemiBold"],
+  [700, "Bold"],
+  [800, "ExtraBold"],
+  [900, "Black"],
+] as const;
+
+const OUTFIT_FONTS = OUTFIT_WEIGHTS.flatMap(([weight, name]) => [
+  { path: `./assets/fonts/Outfit-${name}.ttf`, weight },
+  // {
+  //   path: `./assets/fonts/Outfit-${name === "Regular" ? "" : name}Italic.ttf`,
+  //   weight,
+  //   style: "italic" as const,
+  // },
+]);
+
 const config: ExpoConfig = {
   name: IS_DEV ? "Game Shelf (Dev)" : "Game Shelf",
   slug: "game-shelf",
@@ -52,9 +73,17 @@ const config: ExpoConfig = {
         },
       },
     ],
+    [
+      "expo-font",
+      {
+        ios: { fonts: OUTFIT_FONTS.map((f) => f.path) },
+        android: {
+          fonts: [{ fontFamily: "Outfit", fontDefinitions: OUTFIT_FONTS }],
+        },
+      },
+    ],
     "@react-native-community/datetimepicker",
     "expo-build-properties",
-    "expo-font",
     "expo-image",
     "expo-secure-store",
     "expo-status-bar",
