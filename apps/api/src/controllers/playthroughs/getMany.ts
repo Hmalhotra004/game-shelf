@@ -117,8 +117,8 @@ export const getMany = async (req: Request, res: Response) => {
         .select({
           ...getTableColumns(playthrough),
 
-          lastPlayedAt: sql<string | null>`${lastPlayedAt}`.mapWith((v) =>
-            v ? new Date(v) : null,
+          lastPlayedAt: sql<string | null>`${lastPlayedAt}`.mapWith(
+            (v: string) => (v ? new Date(v) : null),
           ),
 
           // game

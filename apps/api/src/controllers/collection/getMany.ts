@@ -31,6 +31,15 @@ import {
   needsSteamPlaytime,
 } from "@/lib/steam/onlinePlaytime";
 
+const totalsByCollectionId = (
+  rows: { collectionId: string | null; total: string }[],
+): Record<string, number> =>
+  Object.fromEntries(
+    rows.flatMap((r): [string, number][] =>
+      r.collectionId ? [[r.collectionId, Number(r.total)]] : [],
+    ),
+  );
+
 export const getMany = async (req: Request, res: Response) => {
   try {
     const userId = req.user.id;
@@ -257,27 +266,13 @@ export const getMany = async (req: Request, res: Response) => {
     const listsByGameId = Object.fromEntries(
       lists.map((l) => [l.collectionId, l.name ?? []]),
     );
-    const playthroughByGameId = Object.fromEntries(
-      playthroughTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const completionByGameId = Object.fromEntries(
-      completionTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const dlcByGameId = Object.fromEntries(
-      dlcTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const dlcCompletionByGameId = Object.fromEntries(
-      dlcCompletionTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const dlcPlaythroughByGameId = Object.fromEntries(
-      dlcPlaythroughTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const casualByGameId = Object.fromEntries(
-      casualTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
-    const dlcCasualByGameId = Object.fromEntries(
-      dlcCasualTotals.map((r) => [r.collectionId, Number(r.total)]),
-    );
+    const playthroughByGameId = totalsByCollectionId(playthroughTotals);
+    const completionByGameId = totalsByCollectionId(completionTotals);
+    const dlcByGameId = totalsByCollectionId(dlcTotals);
+    const dlcCompletionByGameId = totalsByCollectionId(dlcCompletionTotals);
+    const dlcPlaythroughByGameId = totalsByCollectionId(dlcPlaythroughTotals);
+    const casualByGameId = totalsByCollectionId(casualTotals);
+    const dlcCasualByGameId = totalsByCollectionId(dlcCasualTotals);
 
     // ---------- steam playtime (only if this page needs it) ----------
     const steamPlaytimeByAppId = games.some(needsSteamPlaytime)
