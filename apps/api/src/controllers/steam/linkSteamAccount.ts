@@ -13,7 +13,7 @@ import {
 
 export const linkSteamAccount = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const { steamId } = req.cleanBody as LinkSteamAccountSchemaType;
 

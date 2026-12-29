@@ -27,7 +27,7 @@ export const addCasualSession = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Invalid date" });
     }
 
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     if (gameType === "Game") {
       if (!collectionId) {

@@ -8,7 +8,7 @@ import type { Request, Response } from "express";
 
 export const getPickNext = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
     const { exclude } = req.cleanQuery as PickNextQuerySchemaType;
 
     const gameAddedAt = sql<Date>`coalesce(${collection.dateOfPurchase}, ${collection.createdAt})`;

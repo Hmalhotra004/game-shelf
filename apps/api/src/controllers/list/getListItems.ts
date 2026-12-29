@@ -4,8 +4,8 @@ import type { Request, Response } from "express";
 
 export const getListItems = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const listId = req.list!.id;
+    const userId = req.user.id;
+    const listId = req.list.id;
 
     const listItems = await db.query.list.findMany({
       where: (list, { eq, and }) =>

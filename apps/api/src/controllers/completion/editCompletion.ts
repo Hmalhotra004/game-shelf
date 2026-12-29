@@ -7,8 +7,8 @@ import type { Request, Response } from "express";
 
 export const editCompletion = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const completionId = req.completion!.id;
+    const userId = req.user.id;
+    const completionId = req.completion.id;
 
     const { completedAt, completionStyle, notes, totalPlaytime, PSVersion } =
       req.cleanBody as UpdateCompletionSchemaType;

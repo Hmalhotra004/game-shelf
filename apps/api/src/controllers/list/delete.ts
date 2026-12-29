@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const deleteList = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const listId = req.list!.id;
+    const userId = req.user.id;
+    const listId = req.list.id;
 
     const [deleted] = await db
       .delete(list)
@@ -25,8 +25,8 @@ export const deleteList = async (req: Request, res: Response) => {
 
 export const deleteListItem = async (req: Request, res: Response) => {
   try {
-    const listId = req.list!.id;
-    const listItemId = req.listItem!.id;
+    const listId = req.list.id;
+    const listItemId = req.listItem.id;
 
     await db
       .delete(listItem)

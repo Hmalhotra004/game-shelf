@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 
 export const getMany = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const lists = await db.query.list.findMany({
       where: (l, { eq }) => eq(l.userId, userId),

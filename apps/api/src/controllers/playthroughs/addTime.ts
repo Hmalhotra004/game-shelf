@@ -22,8 +22,8 @@ export const addTime = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Invalid date" });
     }
 
-    const userId = req.user!.id;
-    const playthroughId = req.playthrough!.id;
+    const userId = req.user.id;
+    const playthroughId = req.playthrough.id;
 
     await db.transaction(async (tx) => {
       await tx.insert(playthroughSession).values({

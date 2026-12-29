@@ -6,7 +6,7 @@ import type { Request, Response } from "express";
 
 export const deleteUser = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     await db.delete(user).where(eq(user.id, userId));
 

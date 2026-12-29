@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const getByIdForEdit = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const game = req.collection!;
+    const userId = req.user.id;
+    const game = req.collection;
 
     const listRows = await db
       .select({ id: list.id, name: list.name })

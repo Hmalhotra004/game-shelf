@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const archiveCollection = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const collectionId = req.collection!.id;
+    const userId = req.user.id;
+    const collectionId = req.collection.id;
 
     const [updated] = await db
       .update(collection)

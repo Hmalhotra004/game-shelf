@@ -33,7 +33,7 @@ import {
 
 export const getMany = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
     const query = req.cleanBody as CollectionListQuerySchemaType;
 
     const { page, limit, search, platform, status, lists: listFilter } = query;

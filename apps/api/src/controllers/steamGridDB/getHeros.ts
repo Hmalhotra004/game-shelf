@@ -14,7 +14,7 @@ export const getHeros = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "At least one ID is required" });
     }
 
-    const isAdult = req.user!.isAdult;
+    const isAdult = req.user.isAdult;
 
     let type: "steam" | "game";
     let id: number;

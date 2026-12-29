@@ -5,7 +5,7 @@ import { getTitleTrophies, getUserTrophiesEarnedForTitle } from "psn-api";
 
 export const verifyNPCID = async (req: Request, res: Response) => {
   try {
-    const PSNId = req.user!.PSNAccountId!;
+    const PSNId = req.user.PSNAccountId!;
 
     const { id, is5 } = req.body as { id: string; is5: boolean };
 

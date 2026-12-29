@@ -7,11 +7,11 @@ import type { Request, Response } from "express";
 // TODO: sync with completion
 export const deletePlaythroughSession = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const playthroughId = req.playthrough!.id;
-    const playthroughSessionId = req.playthroughSession!.id;
+    const userId = req.user.id;
+    const playthroughId = req.playthrough.id;
+    const playthroughSessionId = req.playthroughSession.id;
 
-    const sessionSeconds = req.playthroughSession!.secondsPlayed;
+    const sessionSeconds = req.playthroughSession.secondsPlayed;
 
     await db.transaction(async (tx) => {
       const deleted = await tx

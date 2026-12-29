@@ -16,8 +16,6 @@ export const searchByUsername = async (req: Request, res: Response) => {
       "SocialAllAccounts",
     );
 
-    response.domainResponses[0].results;
-
     const results = response?.domainResponses?.[0]?.results ?? [];
 
     const users = results.map(({ socialMetadata: s }) => ({

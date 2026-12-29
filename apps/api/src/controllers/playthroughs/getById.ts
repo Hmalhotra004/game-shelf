@@ -7,8 +7,8 @@ import type { Request, Response } from "express";
 
 export const getByIdPlay = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const playthroughId = req.playthrough!.id;
+    const userId = req.user.id;
+    const playthroughId = req.playthrough.id;
     const { gameType } = req.cleanQuery as GetByIdPlayQuerySchemaType;
 
     let row;

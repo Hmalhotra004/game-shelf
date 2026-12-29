@@ -17,8 +17,8 @@ const PLAYTHROUGH_TO_ITEM_STATUS: Partial<
 
 export const updatePlaythrough = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const playthroughId = req.playthrough!.id;
+    const userId = req.user.id;
+    const playthroughId = req.playthrough.id;
     const { status, notes } = req.cleanBody as UpdatePlaythroughSchemaType;
 
     const updated = await db.transaction(async (tx) => {

@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const deleteCompletion = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const completionId = req.completion!.id;
+    const userId = req.user.id;
+    const completionId = req.completion.id;
 
     const deleted = await db.transaction(async (tx) => {
       const [row] = await tx

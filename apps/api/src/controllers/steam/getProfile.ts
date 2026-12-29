@@ -5,7 +5,7 @@ import type { Request, Response } from "express";
 
 export const getProfile = async (req: Request, res: Response) => {
   try {
-    const steamId = req.user?.steamId!;
+    const steamId = req.user?.steamId;
 
     const response = await axios.get<getSteamProfileType>(
       `https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/`,

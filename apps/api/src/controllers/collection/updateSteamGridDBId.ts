@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const updateSteamGridDBId = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const collectionId = req.collection!.id;
+    const userId = req.user.id;
+    const collectionId = req.collection.id;
     const steamGridDBId = req.params.steamGridDBId as string | null;
 
     if (!steamGridDBId)

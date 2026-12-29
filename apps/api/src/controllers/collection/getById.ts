@@ -12,9 +12,9 @@ import {
 
 export const getById = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const steamId = req.user!.steamId;
-    const game = req.collection!;
+    const userId = req.user.id;
+    const steamId = req.user.steamId;
+    const game = req.collection;
     const collectionId = game.id;
 
     // ----------------------------

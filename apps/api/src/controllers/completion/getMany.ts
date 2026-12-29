@@ -19,7 +19,7 @@ import {
 
 export const getMany = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
     const query = req.cleanBody as CompletionListQuerySchemaType;
 
     const { page, limit, search, platform, style, lists: listFilter } = query;

@@ -7,7 +7,7 @@ import type { Request, Response } from "express";
 
 export const getGameBasicInfo = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
     const { gameType, id } = req.cleanQuery as GameBasicInfoQuerySchemaType;
 
     let game;

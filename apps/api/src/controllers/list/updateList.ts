@@ -7,8 +7,8 @@ import type { Request, Response } from "express";
 
 export const updateList = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const listToUpdate = req.list!;
+    const userId = req.user.id;
+    const listToUpdate = req.list;
 
     const { name } = req.cleanBody as updateListSchemaType;
 

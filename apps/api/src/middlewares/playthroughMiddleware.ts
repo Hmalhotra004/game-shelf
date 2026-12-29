@@ -65,7 +65,7 @@ export async function verifyPlaythroughSession(
       where: (ps, { and, eq }) =>
         and(
           eq(ps.id, playthroughSessionId),
-          eq(ps.playthroughId, req.playthrough!.id),
+          eq(ps.playthroughId, req.playthrough.id),
           eq(ps.userId, userId),
         ),
     });

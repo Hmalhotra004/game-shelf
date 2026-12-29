@@ -6,7 +6,7 @@ import type { Request, Response } from "express";
 
 export const getGames = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const games = await db.query.collection.findMany({
       columns: {

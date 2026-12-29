@@ -10,7 +10,7 @@ export const add = async (req: Request, res: Response) => {
     const { gameType, collectionId, dlcId } =
       req.cleanBody as CreatePlaythroughSchemaType;
 
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const id = gameType === "Game" ? collectionId : dlcId;
 

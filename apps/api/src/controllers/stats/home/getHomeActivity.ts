@@ -15,7 +15,7 @@ const LIMIT = 5;
 
 export const getHomeActivity = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const completedAt = sql<Date>`coalesce(${completion.completedAt}, ${completion.createdAt})`;
     const startedAt = sql<Date>`coalesce(${playthrough.startedAt}, ${playthrough.createdAt})`;

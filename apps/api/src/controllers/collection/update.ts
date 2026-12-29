@@ -9,9 +9,9 @@ import type { Request, Response } from "express";
 
 export const update = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const PSNAccountId = req.user!.PSNAccountId;
-    const game = req.collection!;
+    const userId = req.user.id;
+    const PSNAccountId = req.user.PSNAccountId;
+    const game = req.collection;
 
     const {
       PSVersion,

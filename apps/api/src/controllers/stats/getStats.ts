@@ -8,8 +8,8 @@ import type { Request, Response } from "express";
 
 export const getStats = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const steamId = req.user!.steamId;
+    const userId = req.user.id;
+    const steamId = req.user.steamId;
 
     const [gamesAgg] = await db
       .select({

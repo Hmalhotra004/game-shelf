@@ -9,7 +9,7 @@ import { getProfileFromAccountId } from "psn-api";
 
 export const linkPSNAccount = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const { PSNAccountId } = req.cleanBody as LinkPSNAccountSchemaType;
 

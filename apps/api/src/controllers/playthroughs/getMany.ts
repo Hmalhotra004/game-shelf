@@ -47,7 +47,7 @@ const recentActivity = sql`COALESCE(${lastPlayedAt}, ${playthrough.createdAt})`;
 
 export const getMany = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
     const query = req.cleanBody as PlaythroughListQuerySchemaType;
 
     const { page, limit, search, platform, status, lists: listFilter } = query;

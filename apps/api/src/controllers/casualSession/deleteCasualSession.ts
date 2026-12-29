@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 
 export const deleteCasualSession = async (req: Request, res: Response) => {
   try {
-    const casualSessionId = req.casualSession.id!;
-    const userId = req.user!.id;
+    const casualSessionId = req.casualSession.id;
+    const userId = req.user.id;
 
     const deleted = await db
       .delete(casualSession)

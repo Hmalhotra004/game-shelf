@@ -20,8 +20,8 @@ export const updateCasualSession = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Invalid date" });
     }
 
-    const casualSessionId = req.casualSession.id!;
-    const userId = req.user!.id;
+    const casualSessionId = req.casualSession.id;
+    const userId = req.user.id;
 
     const updated = await db
       .update(casualSession)

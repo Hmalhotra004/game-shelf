@@ -29,8 +29,8 @@ const COMPLETED_STATUSES: CompletionStatusType[] = [
 
 export const getOverview = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
-    const steamId = req.user!.steamId;
+    const userId = req.user.id;
+    const steamId = req.user.steamId;
 
     const parent = alias(collection, "parent_collection");
 

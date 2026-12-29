@@ -7,7 +7,7 @@ import type { Request, Response } from "express";
 
 export const getCasualSessions = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const { gameType, limit, page, collectionId, dlcId } =
       req.cleanBody as CasualSessionListQuerySchemaType;

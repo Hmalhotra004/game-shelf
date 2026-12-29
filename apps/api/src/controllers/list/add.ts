@@ -10,7 +10,7 @@ import type {
 
 export const addList = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const { name } = req.cleanBody as createListSchemaType;
 
@@ -34,7 +34,7 @@ export const addList = async (req: Request, res: Response) => {
 
 export const addListItem = async (req: Request, res: Response) => {
   try {
-    const listId = req.list!.id;
+    const listId = req.list.id;
     const { collectionId } = req.cleanBody as createListItemSchemaType;
 
     const existing = await db.query.listItem.findFirst({

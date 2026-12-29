@@ -17,7 +17,7 @@ const HIDING_PLAYTHROUGH_STATUSES = ["On Hold", "Archived"] as const;
 
 export const getHomeOnHold = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const lastSessionAt = sql<Date | null>`(
       select max(${playthroughSession.playDate})

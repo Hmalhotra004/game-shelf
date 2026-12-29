@@ -21,9 +21,9 @@ export const updateSession = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Invalid date" });
     }
 
-    const userId = req.user!.id;
-    const playthroughId = req.playthrough!.id;
-    const playthroughSessionId = req.playthroughSession!.id;
+    const userId = req.user.id;
+    const playthroughId = req.playthrough.id;
+    const playthroughSessionId = req.playthroughSession.id;
 
     const found = await db.transaction(async (tx) => {
       const sessionWhere = and(
