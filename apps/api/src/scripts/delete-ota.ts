@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { otaUpdate } from "@/db/schema";
 import { logger } from "@/lib/logger";
-import { R2_BUCKET, r2Client } from "@/lib/r2";
+import { BUCKET_NAME, s3Client } from "@/lib/s3/config";
 import { DeleteObjectsCommand } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
 
@@ -34,9 +34,9 @@ async function deleteS3Keys(keys: string[]) {
   // DeleteObjectsCommand caps at 1000 keys per request
   for (let i = 0; i < keys.length; i += 1000) {
     const batch = keys.slice(i, i + 1000);
-    await r2Client.send(
+    await s3Client.send(
       new DeleteObjectsCommand({
-        Bucket: R2_BUCKET,
+        Bucket: BUCKET_NAME,
         Delete: { Objects: batch.map((Key) => ({ Key })) },
       }),
     );

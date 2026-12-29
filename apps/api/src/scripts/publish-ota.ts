@@ -2,7 +2,7 @@ import { db } from "@/db";
 import { otaUpdate } from "@/db/schema";
 import { logger } from "@/lib/logger";
 import { OtaAsset } from "@/lib/ota";
-import { R2_BUCKET, r2Client } from "@/lib/r2";
+import { BUCKET_NAME, s3Client } from "@/lib/s3/config";
 import { MobilePlatformType } from "@/types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { execSync } from "child_process";
@@ -62,9 +62,9 @@ async function uploadAsset(
     ? "application/javascript"
     : (mime.getType(fileExtension) ?? "application/octet-stream");
 
-  await r2Client.send(
+  await s3Client.send(
     new PutObjectCommand({
-      Bucket: R2_BUCKET,
+      Bucket: BUCKET_NAME,
       Key: s3Key,
       Body: buf,
       ContentType: contentType,
