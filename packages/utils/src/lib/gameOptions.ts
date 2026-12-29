@@ -51,14 +51,17 @@ export const PROVIDER_OPTIONS: Record<PlatformType, Option<ProviderType>[]> = {
   PC: [
     { value: "Steam", label: "Steam" },
     { value: "Epic", label: "Epic Games" },
+    { value: "Others", label: "Others" },
   ],
   PS: [
     { value: "PSN", label: "PlayStation Store" },
     { value: "Physical", label: "Physical" },
+    { value: "Others", label: "Others" },
   ],
   XBOX: [
     { value: "XBOX", label: "XBOX" },
     { value: "Physical", label: "Physical" },
+    { value: "Others", label: "Others" },
   ],
 };
 
