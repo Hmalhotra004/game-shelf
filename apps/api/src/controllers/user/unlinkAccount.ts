@@ -7,7 +7,7 @@ import type { Request, Response } from "express";
 
 export const unlinkAccount = async (req: Request, res: Response) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.user.id;
 
     const { type } = req.cleanBody as UnlinkAccountSchemaType;
 
@@ -16,6 +16,7 @@ export const unlinkAccount = async (req: Request, res: Response) => {
       PSN: { PSNAccountId: null, PSNAccountUserName: null },
       Epic: {},
       XBOX: {},
+      Others: {},
     } as const;
 
     const updateData = updateMap[type];

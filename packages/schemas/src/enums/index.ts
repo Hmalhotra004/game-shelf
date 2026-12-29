@@ -10,6 +10,7 @@ export const ProviderValues = [
   "Physical",
   "Steam",
   "Epic",
+  "Others",
 ] as const;
 
 export const OwnershipTypeValues = [

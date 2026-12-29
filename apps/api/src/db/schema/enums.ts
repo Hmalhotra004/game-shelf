@@ -18,6 +18,7 @@ export const provider = pgEnum("provider", [
   "Physical",
   "Steam",
   "Epic",
+  "Others",
 ]);
 
 export const ownershipType = pgEnum("ownership_type", [

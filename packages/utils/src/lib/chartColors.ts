@@ -13,6 +13,7 @@ export const providerChartColorMap: Record<ProviderType, string> = {
   Epic: "#000000",
   Physical: "#d97706",
   XBOX: "#107C10",
+  Others: "",
 };
 
 export const platformChartColorMap: Record<PlatformType, string> = {
