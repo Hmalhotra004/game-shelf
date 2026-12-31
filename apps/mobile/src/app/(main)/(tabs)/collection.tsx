@@ -80,7 +80,11 @@ const Collection = () => {
                 {total} {total === 1 ? "game" : "games"}
               </Text>
               <Text className="text-sm text-muted-foreground">
-                Total spent: {totalAmount.toFixed(2)}
+                Total spent:{" "}
+                {totalAmount.toLocaleString("en-IN", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
               </Text>
             </View>
           )}

@@ -10,13 +10,13 @@ import { getCurrentSessionsQueryOptions } from "@repo/utils/queries/user";
 import { useCollectionFilterStore } from "@repo/utils/store/useCollectionFilterStore";
 import { useCompletionFilterStore } from "@repo/utils/store/useCompletionFilterStore";
 import { usePlaythroughFilterStore } from "@repo/utils/store/usePlaythroughFilterStore";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
 
 const SwitchAccount = () => {
   const router = useRouter();
-  const queryClient = useQueryClient();
+  // const queryClient = useQueryClient();
   const { data: current } = authClient.useSession();
 
   const resetCollectionFilters = useCollectionFilterStore((s) => s.reset);
@@ -30,7 +30,7 @@ const SwitchAccount = () => {
   const switchTo = async (sessionToken: string) => {
     const res = await authClient.multiSession.setActive({ sessionToken });
     if (res.error) return;
-    queryClient.clear();
+    // queryClient.clear();
 
     resetCollectionFilters();
     resetPlaythroughFilters();

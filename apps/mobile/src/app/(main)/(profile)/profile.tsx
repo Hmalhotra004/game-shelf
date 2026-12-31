@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button";
 import ScreenWrapper from "@/components/ui/screen-wrapper";
 import { Text } from "@/components/ui/text";
 import { useConfirmSheet } from "@/hooks/useConfirmSheet";
+import { useUserId } from "@/hooks/useUserId";
 import { authClient } from "@/lib/authClient";
 import { MENU } from "@/lib/profileMenu";
 import { THEME } from "@/lib/theme";
 import { useSplashStore } from "@/store/useSplashStore";
 import { useThemeStore } from "@/store/useThemeStore";
+import { UserQueryKeys } from "@repo/utils/queries/user";
 import { useCollectionFilterStore } from "@repo/utils/store/useCollectionFilterStore";
 import { useCompletionFilterStore } from "@repo/utils/store/useCompletionFilterStore";
 import { usePlaythroughFilterStore } from "@repo/utils/store/usePlaythroughFilterStore";
@@ -23,6 +25,8 @@ const Profile = () => {
   const queryClient = useQueryClient();
   const theme = useThemeStore((s) => s.theme);
   const showSplash = useSplashStore((s) => s.show);
+
+  const userId = useUserId();
 
   const { data: session } = authClient.useSession();
 
@@ -58,7 +62,7 @@ const Profile = () => {
     });
     if (revoked.error) return;
 
-    queryClient.clear();
+    queryClient.removeQueries({ queryKey: UserQueryKeys.allUserId(userId!) });
     resetCollectionFilters();
     resetPlaythroughFilters();
     resetCompletionFilters();
